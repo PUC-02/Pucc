@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô hình người 3D theo chỉ số cơ thể</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      background: #0b1020;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+    }
+
+    @media (max-width: 850px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      padding: 24px;
+      background: rgba(255,255,255,.06);
+      border-right: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(16px);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      color: rgba(255,255,255,.65);
+      margin-bottom: 24px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    }
+
+    .stats {
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 14px;
+    }
+
+    #viewer {
+      position: relative;
+      min-height: 100vh;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.45);
+      border: 1px solid rgba(255,255,255,.15);
+      font-size: 12px;
+      color: rgba(255,255,255,.8);
+      white-space: nowrap;
+    }
+
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(11,16,32,.9);
+      font-size: 17px;
+      z-index: 5;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h1>Mô hình người 3D</h1>
+    <p class="sub">
+      Nhập tỷ lệ mỡ, chiều cao và cân nặng để cập nhật mô hình 3D.
+    </p>
+
+    <label for="fat">Tỷ lệ mỡ cơ thể (%)</label>
+    <input id="fat" type="number" min="3" max="60" step="0.1" value="20" />
+
+    <label for="height">Chiều cao (cm)</label>
+    <input id="height" type="number" min="120" max="220" value="170" />
+
+    <label for="weight">Khối lượng (kg)</label>
+    <input id="weight" type="number" min="30" max="200" value="65" />
+
+    <button id="apply">Cập nhật mô hình</button>
+
+    <div class="stats">
+      <div class="stat"><span>BMI</span><span id="bmi">—</span></div>
+      <div class="stat"><span>Đánh giá</span><span id="status">—</span></div>
+      <div class="stat"><span>Khối nạc</span><span id="lean">—</span></div>
+      <div class="stat"><span>Khối mỡ</span><span id="fatMass">—</span></div>
+    </div>
+  </aside>
+
+  <main id="viewer">
+    <div class="loading" id="loading">Đang tải mô hình 3D…</div>
+    <div class="hint">1 ngón: xoay • 2 ngón: zoom</div>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+    const viewer = document.getElementById("viewer");
+    const loading = document.getElementById("loading");
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1020);
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      viewer.clientWidth / viewer.clientHeight,
+      0.1,
+      100
+    );
+    camera.position.set(0, 1.4, 3.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    viewer.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    controls.minDistance = 1.5;
+    controls.maxDistance = 8;
+    controls.target.set(0, 1, 0);
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN
+    };
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.5);
+    rimLight.position.set(-4, 3, -3);
+    scene.add(rimLight);
+
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(3, 64),
+      new THREE.MeshStandardMaterial({
+        color: 0x111827,
+        roughness: 0.7,
+        metalness: 0.1
+      })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    scene.add(floor);
+
+    const loader = new GLTFLoader();
+
+    const modelUrl =
+      "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb";
+
+    let human = null;
+    let mixer = null;
+
+    loader.load(
+      modelUrl,
+      gltf => {
+        human = gltf.scene;
+        scene.add(human);
+
+        if (gltf.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(human);
+          mixer.clipAction(gltf.animations[0]).play();
+        }
+
+        loading.style.display = "none";
+        updateModel();
+      },
+      undefined,
+      error => {
+        loading.textContent = "Không tải được mô hình 3D. Kiểm tra kết nối Internet.";
+        console.error(error);
+      }
+    );
+
+    const fatInput = document.getElementById("fat");
+    const heightInput = document.getElementById("height");
+    const weightInput = document.getElementById("weight");
+
+    document.getElementById("apply").addEventListener("click", () => {
+      updateStats();
+      updateModel();
+    });
+
+    function getValues() {
+      return {
+        fat: parseFloat(fatInput.value) || 0,
+        heightCm: parseFloat(heightInput.value) || 0,
+        weight: parseFloat(weightInput.value) || 0
+      };
+    }
+
+    function updateStats() {
+      const { fat, heightCm, weight } = getValues();
+      if (heightCm <= 0 || weight <= 0) return;
+
+      const heightM = heightCm / 100;
+      const bmi = weight / (heightM * heightM);
+      const fatMass = weight * fat / 100;
+      const leanMass = weight - fatMass;
+
+      let status = "Bình thường";
+      if (bmi < 18.5) status = "Thiếu cân";
+      else if (bmi >= 25 && bmi < 30) status = "Thừa cân";
+      else if (bmi >= 30) status = "Béo phì";
+
+      document.getElementById("bmi").textContent = bmi.toFixed(1);
+      document.getElementById("status").textContent = status;
+      document.getElementById("lean").textContent = leanMass.toFixed(1) + " kg";
+      document.getElementById("fatMass").textContent = fatMass.toFixed(1) + " kg";
+    }
+
+    function updateModel() {
+      if (!human) return;
+
+      const { fat, heightCm, weight } = getValues();
+      if (heightCm <= 0 || weight <= 0) return;
+
+      const heightM = heightCm / 100;
+      const bmi = weight / (heightM * heightM);
+
+      const heightScale = heightCm / 170;
+      const widthScale = Math.max(0.72, Math.min(1.55, bmi / 22));
+
+      human.scale.set(widthScale, heightScale, widthScale);
+
+      let color = 0x60a5fa;
+      if (fat < 15) color = 0x22d3ee;
+      else if (fat > 30) color = 0xf472b6;
+
+      human.traverse(child => {
+        if (child.isMesh && child.material) {
+          child.material = child.material.clone();
+          child.material.color = new THREE.Color(color);
+        }
+      });
+    }
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const delta = clock.getDelta();
+      if (mixer) mixer.update(delta);
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = viewer.clientWidth / viewer.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+    });
+
+    updateStats();
+  </script>
+</body>
+</html>

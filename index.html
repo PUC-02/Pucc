@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mô hình người 3D theo chỉ số cơ thể</title>
+  <title>Mô hình cơ thể người 3D</title>
 
   <style>
     * {
@@ -24,6 +24,15 @@
     @media (max-width: 850px) {
       body {
         grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+      }
+
+      #viewer {
+        min-height: 75vh;
       }
     }
 
@@ -65,6 +74,11 @@
       outline: none;
     }
 
+    input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 4px rgba(96,165,250,.18);
+    }
+
     button {
       width: 100%;
       padding: 15px;
@@ -74,6 +88,12 @@
       color: white;
       cursor: pointer;
       background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      box-shadow: 0 12px 30px rgba(59,130,246,.3);
+      transition: .25s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
     }
 
     .stats {
@@ -92,6 +112,18 @@
       font-size: 14px;
     }
 
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .thin { background: rgba(96,165,250,.2); color: #93c5fd; }
+    .normal { background: rgba(34,197,94,.2); color: #86efac; }
+    .over { background: rgba(250,204,21,.2); color: #fde047; }
+    .obese { background: rgba(239,68,68,.2); color: #fca5a5; }
+
     #viewer {
       position: relative;
       min-height: 100vh;
@@ -105,10 +137,10 @@
 
     .hint {
       position: absolute;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
       background: rgba(0,0,0,.45);
       border: 1px solid rgba(255,255,255,.15);
@@ -122,7 +154,7 @@
       inset: 0;
       display: grid;
       place-items: center;
-      background: rgba(11,16,32,.9);
+      background: rgba(11,16,32,.92);
       font-size: 17px;
       z-index: 5;
       text-align: center;
@@ -133,9 +165,9 @@
 <body>
 
   <aside class="sidebar">
-    <h1>Mô hình người 3D</h1>
+    <h1>Mô hình cơ thể 3D</h1>
     <p class="sub">
-      Nhập tỷ lệ mỡ, chiều cao và cân nặng để cập nhật mô hình 3D.
+      Nhập tỷ lệ mỡ, chiều cao và cân nặng để thay đổi hình thể người 3D.
     </p>
 
     <label for="fat">Tỷ lệ mỡ cơ thể (%)</label>
@@ -147,7 +179,7 @@
     <label for="weight">Khối lượng (kg)</label>
     <input id="weight" type="number" min="30" max="200" value="65" />
 
-    <button id="apply">Cập nhật mô hình</button>
+    <button id="apply">Cập nhật cơ thể</button>
 
     <div class="stats">
       <div class="stat"><span>BMI</span><span id="bmi">—</span></div>
@@ -158,7 +190,7 @@
   </aside>
 
   <main id="viewer">
-    <div class="loading" id="loading">Đang tải mô hình 3D…</div>
+    <div class="loading" id="loading">Đang tải mô hình người 3D…</div>
     <div class="hint">1 ngón: xoay • 2 ngón: zoom</div>
   </main>
 
@@ -206,7 +238,7 @@
       TWO: THREE.TOUCH.DOLLY_PAN
     };
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 2);
     keyLight.position.set(3, 5, 4);
@@ -234,12 +266,15 @@
 
     let human = null;
     let mixer = null;
+    let bones = {};
 
     loader.load(
       modelUrl,
       gltf => {
         human = gltf.scene;
         scene.add(human);
+
+        findBones(human);
 
         if (gltf.animations.length > 0) {
           mixer = new THREE.AnimationMixer(human);
@@ -251,10 +286,45 @@
       },
       undefined,
       error => {
-        loading.textContent = "Không tải được mô hình 3D. Kiểm tra kết nối Internet.";
+        loading.textContent = "Không tải được mô hình 3D. Kiểm tra Internet.";
         console.error(error);
       }
     );
+
+    function findBones(root) {
+      bones = {};
+
+      root.traverse(child => {
+        if (!child.isBone) return;
+
+        const name = child.name.toLowerCase();
+
+        if (name.includes("hips")) bones.hips = child;
+        if (name.includes("spine")) bones.spine = child;
+        if (name.includes("chest")) bones.chest = child;
+        if (name.includes("head")) bones.head = child;
+
+        if (name.includes("leftupleg") || name.includes("thigh_l"))
+          bones.leftThigh = child;
+
+        if (name.includes("rightupleg") || name.includes("thigh_r"))
+          bones.rightThigh = child;
+
+        if (name.includes("leftleg") || name.includes("calf_l"))
+          bones.leftCalf = child;
+
+        if (name.includes("rightleg") || name.includes("calf_r"))
+          bones.rightCalf = child;
+
+        if (name.includes("leftarm") || name.includes("upperarm_l"))
+          bones.leftArm = child;
+
+        if (name.includes("rightarm") || name.includes("upperarm_r"))
+          bones.rightArm = child;
+      });
+
+      console.log("Các xương tìm được:", Object.keys(bones));
+    }
 
     const fatInput = document.getElementById("fat");
     const heightInput = document.getElementById("height");
@@ -283,12 +353,22 @@
       const leanMass = weight - fatMass;
 
       let status = "Bình thường";
-      if (bmi < 18.5) status = "Thiếu cân";
-      else if (bmi >= 25 && bmi < 30) status = "Thừa cân";
-      else if (bmi >= 30) status = "Béo phì";
+      let className = "normal";
+
+      if (bmi < 18.5) {
+        status = "Thiếu cân";
+        className = "thin";
+      } else if (bmi >= 25 && bmi < 30) {
+        status = "Thừa cân";
+        className = "over";
+      } else if (bmi >= 30) {
+        status = "Béo phì";
+        className = "obese";
+      }
 
       document.getElementById("bmi").textContent = bmi.toFixed(1);
-      document.getElementById("status").textContent = status;
+      document.getElementById("status").innerHTML =
+        `<span class="tag ${className}">${status}</span>`;
       document.getElementById("lean").textContent = leanMass.toFixed(1) + " kg";
       document.getElementById("fatMass").textContent = fatMass.toFixed(1) + " kg";
     }
@@ -302,12 +382,67 @@
       const heightM = heightCm / 100;
       const bmi = weight / (heightM * heightM);
 
+      // Chiều cao
       const heightScale = heightCm / 170;
-      const widthScale = Math.max(0.72, Math.min(1.55, bmi / 22));
 
-      human.scale.set(widthScale, heightScale, widthScale);
+      // Mức độ đầy đặn tổng thể
+      const bodyScale = Math.max(0.72, Math.min(1.55, bmi / 22));
 
+      // Mức mỡ: 0 = gắn cơ, 1 = nhiều mỡ
+      const fatLevel = Math.max(0, Math.min(1, (fat - 10) / 35));
+
+      // Scale toàn thân ban đầu
+      human.scale.set(bodyScale, heightScale, bodyScale);
+
+      // Nếu tìm được xương, chỉnh từng vùng cơ thể
+      if (bones.hips) {
+        const hipScale = 0.85 + fatLevel * 0.45;
+        bones.hips.scale.set(hipScale, 1, hipScale);
+      }
+
+      if (bones.spine) {
+        const bellyScale = 0.9 + fatLevel * 0.4;
+        bones.spine.scale.set(bellyScale, 1, bellyScale);
+      }
+
+      if (bones.chest) {
+        const chestScale = 0.92 + fatLevel * 0.25;
+        bones.chest.scale.set(chestScale, 1, chestScale);
+      }
+
+      if (bones.leftThigh) {
+        const legScale = 0.88 + fatLevel * 0.35;
+        bones.leftThigh.scale.set(legScale, 1, legScale);
+      }
+
+      if (bones.rightThigh) {
+        const legScale = 0.88 + fatLevel * 0.35;
+        bones.rightThigh.scale.set(legScale, 1, legScale);
+      }
+
+      if (bones.leftCalf) {
+        const calfScale = 0.9 + fatLevel * 0.25;
+        bones.leftCalf.scale.set(calfScale, 1, calfScale);
+      }
+
+      if (bones.rightCalf) {
+        const calfScale = 0.9 + fatLevel * 0.25;
+        bones.rightCalf.scale.set(calfScale, 1, calfScale);
+      }
+
+      if (bones.leftArm) {
+        const armScale = 0.9 + fatLevel * 0.25;
+        bones.leftArm.scale.set(armScale, 1, armScale);
+      }
+
+      if (bones.rightArm) {
+        const armScale = 0.9 + fatLevel * 0.25;
+        bones.rightArm.scale.set(armScale, 1, armScale);
+      }
+
+      // Màu theo % mỡ
       let color = 0x60a5fa;
+
       if (fat < 15) color = 0x22d3ee;
       else if (fat > 30) color = 0xf472b6;
 

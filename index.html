@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym Anatomy 3D — Học cơ khi tập luyện</title>
+  <title>Gym Muscle Guide — Học nhóm cơ cho tập gym</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,14 +24,14 @@
       min-height: 100vh;
       color: #f8fafc;
       background:
-        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, .18), transparent 45%),
-        radial-gradient(circle at 88% 12%, rgba(239, 68, 68, .16), transparent 42%),
+        radial-gradient(circle at 10% 10%, rgba(245,158,11,.16), transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(239,68,68,.15), transparent 45%),
         #08090d;
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 400px 1fr;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 950px) {
       body {
         grid-template-columns: 1fr;
       }
@@ -42,13 +42,13 @@
       }
 
       #viewer {
-        min-height: 78vh;
+        min-height: 75vh;
       }
     }
 
     .sidebar {
-      padding: 26px 22px;
-      background: rgba(10, 11, 16, .82);
+      padding: 24px 20px;
+      background: rgba(10,11,16,.85);
       border-right: 1px solid rgba(255,255,255,.08);
       backdrop-filter: blur(18px);
       overflow-y: auto;
@@ -58,85 +58,35 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .brand-icon {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       display: grid;
       place-items: center;
-      border-radius: 14px;
-      font-size: 22px;
+      border-radius: 15px;
+      font-size: 23px;
       background: linear-gradient(135deg, #f59e0b, #ef4444);
-      box-shadow: 0 10px 25px rgba(239,68,68,.3);
+      box-shadow: 0 12px 28px rgba(239,68,68,.3);
     }
 
     .brand h1 {
       font-family: "Anton", sans-serif;
-      font-size: 1.55rem;
-      letter-spacing: .5px;
+      font-size: 1.6rem;
+      letter-spacing: .6px;
       text-transform: uppercase;
       line-height: 1;
     }
 
     .brand span {
       display: block;
-      margin-top: 4px;
-      font-family: "Be Vietnam Pro", sans-serif;
-      font-size: 11px;
+      margin-top: 5px;
+      font-size: 10px;
       letter-spacing: 2px;
       color: rgba(255,255,255,.55);
       text-transform: uppercase;
-    }
-
-    .hero {
-      padding: 18px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(245,158,11,.16), rgba(239,68,68,.12));
-      border: 1px solid rgba(245,158,11,.25);
-      margin-bottom: 22px;
-    }
-
-    .hero h2 {
-      font-family: "Anton", sans-serif;
-      font-size: 1.15rem;
-      letter-spacing: .4px;
-      text-transform: uppercase;
-    }
-
-    .hero p {
-      margin-top: 8px;
-      font-size: 13px;
-      color: rgba(255,255,255,.72);
-      line-height: 1.65;
-    }
-
-    .filters {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .filter {
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.06);
-      font-size: 13px;
-      font-weight: 700;
-      color: rgba(255,255,255,.75);
-      cursor: pointer;
-      transition: .2s;
-      text-align: center;
-    }
-
-    .filter.active {
-      color: #fff;
-      border-color: rgba(245,158,11,.65);
-      background: rgba(245,158,11,.16);
-      box-shadow: 0 0 0 3px rgba(245,158,11,.12);
     }
 
     .search {
@@ -148,6 +98,7 @@
       color: #fff;
       font-size: 15px;
       outline: none;
+      margin-bottom: 18px;
       transition: .2s;
     }
 
@@ -156,103 +107,103 @@
       box-shadow: 0 0 0 4px rgba(245,158,11,.14);
     }
 
-    .search-note {
-      margin: 10px 0 14px;
-      font-size: 12px;
-      color: rgba(255,255,255,.5);
-    }
-
-    .results {
+    .groups {
       display: grid;
-      gap: 9px;
-      max-height: 300px;
-      overflow-y: auto;
-      padding-right: 4px;
+      gap: 10px;
     }
 
-    .result {
-      padding: 13px 14px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.055);
-      border: 1px solid rgba(255,255,255,.09);
+    .group {
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .group-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .group-head:hover {
+      background: rgba(245,158,11,.08);
+    }
+
+    .group-head .icon {
+      font-size: 18px;
+    }
+
+    .group-head small {
+      display: block;
+      margin-top: 3px;
+      color: rgba(255,255,255,.5);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .arrow {
+      color: #fbbf24;
+      transition: .25s;
+    }
+
+    .group.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .muscles {
+      display: none;
+      padding: 0 12px 12px;
+    }
+
+    .group.open .muscles {
+      display: grid;
+      gap: 7px;
+    }
+
+    .muscle {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.045);
+      color: #fff;
       cursor: pointer;
       transition: .2s;
     }
 
-    .result:hover {
-      border-color: rgba(245,158,11,.5);
+    .muscle:hover {
+      border-color: rgba(245,158,11,.45);
       background: rgba(245,158,11,.1);
-      transform: translateX(3px);
     }
 
-    .result strong {
+    .muscle.active {
+      border-color: #f59e0b;
+      background: rgba(245,158,11,.18);
+      box-shadow: 0 0 0 3px rgba(245,158,11,.1);
+    }
+
+    .muscle strong {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
-    .result small {
+    .muscle small {
       display: block;
       margin-top: 3px;
       color: rgba(255,255,255,.55);
       font-size: 11px;
-    }
-
-    .info {
-      margin-top: 20px;
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.055);
-      border: 1px solid rgba(255,255,255,.1);
-      min-height: 210px;
-    }
-
-    .info h3 {
-      font-family: "Anton", sans-serif;
-      font-size: 1.15rem;
-      text-transform: uppercase;
-      letter-spacing: .4px;
-      color: #fbbf24;
-    }
-
-    .latin {
-      display: block;
-      margin-top: 5px;
-      color: rgba(255,255,255,.6);
-      font-size: 12px;
       font-style: italic;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .badge {
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(245,158,11,.15);
-      color: #fbbf24;
-      border: 1px solid rgba(245,158,11,.3);
-    }
-
-    .group-title {
-      margin-top: 16px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.55);
-    }
-
-    .group-list {
-      margin-top: 8px;
-      font-size: 13px;
-      line-height: 1.7;
-      color: rgba(255,255,255,.8);
     }
 
     #viewer {
@@ -268,8 +219,8 @@
 
     .viewer-top {
       position: absolute;
-      top: 20px;
-      left: 20px;
+      top: 18px;
+      left: 18px;
       z-index: 3;
       padding: 10px 16px;
       border-radius: 999px;
@@ -282,7 +233,7 @@
 
     .hint {
       position: absolute;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 3;
@@ -311,6 +262,54 @@
       box-shadow: 0 12px 30px rgba(239,68,68,.4);
     }
 
+    .detail {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 3;
+      width: min(360px, calc(100% - 36px));
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8,9,13,.85);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(16px);
+    }
+
+    .detail h2 {
+      font-family: "Anton", sans-serif;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      color: #fbbf24;
+    }
+
+    .detail .latin {
+      display: block;
+      margin-top: 5px;
+      color: rgba(255,255,255,.6);
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .detail p {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(255,255,255,.78);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245,158,11,.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245,158,11,.3);
+    }
+
     .loading {
       position: absolute;
       inset: 0;
@@ -324,7 +323,7 @@
 
     .loading h2 {
       font-family: "Anton", sans-serif;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       letter-spacing: 1px;
       text-transform: uppercase;
     }
@@ -342,46 +341,19 @@
     <div class="brand">
       <div class="brand-icon">💪</div>
       <div>
-        <h1>Gym Anatomy</h1>
+        <h1>Gym Muscle Guide</h1>
         <span>Học cơ • Tập đúng • Phát triển tốt</span>
       </div>
-    </div>
-
-    <div class="hero">
-      <h2>Khám phá nhóm cơ</h2>
-      <p>
-        Tìm cơ bằng tiếng Việt, chạm vào cơ trên mô hình để làm sáng và xem
-        tên tiếng Việt kèm tên gốc tiếng Anh/Latin.
-      </p>
-    </div>
-
-    <div class="filters">
-      <button class="filter active" id="allFilter">Tất cả cơ</button>
-      <button class="filter" id="upperFilter">Cơ thân trên</button>
-      <button class="filter" id="lowerFilter">Cơ thân dưới</button>
-      <button class="filter" id="coreFilter">Cơ core / bụng</button>
     </div>
 
     <input
       class="search"
       id="search"
       type="text"
-      placeholder="Tìm: cơ delta, vai, ngực, lưng, mông, đùi…"
+      placeholder="Tìm: vai, ngực, lưng, bụng, mông, đùi…"
     />
 
-    <div class="search-note">
-      Gõ tên tiếng Việt hoặc tên Latin, ví dụ: “cơ delta”, “cơ ngực”, “deltoid”.
-    </div>
-
-    <div class="results" id="results"></div>
-
-    <div class="info" id="info">
-      <h3>Chọn một nhóm cơ</h3>
-      <p style="margin-top: 10px; color: rgba(255,255,255,.65); font-size: 13px;">
-        Chạm vào cơ trên mô hình hoặc dùng ô tìm kiếm để xem tên, nhóm cơ và
-        các cơ liên quan.
-      </p>
-    </div>
+    <div class="groups" id="groups"></div>
   </aside>
 
   <main id="viewer">
@@ -397,6 +369,14 @@
     </div>
 
     <div class="hint">1 ngón: xoay • 2 ngón: zoom</div>
+
+    <div class="detail" id="detail">
+      <h2>Chọn một nhóm cơ</h2>
+      <p>
+        Chọn nhóm cơ bên trái để xem các cơ thành phần, tên tiếng Việt và
+        tên tiếng Anh/Latin. Chạm vào cơ trên mô hình để làm sáng cơ đó.
+      </p>
+    </div>
   </main>
 
   <script type="importmap">
@@ -414,16 +394,258 @@
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
+    const groupsBox = document.getElementById("groups");
+    const searchInput = document.getElementById("search");
+    const detail = document.getElementById("detail");
     const viewer = document.getElementById("viewer");
     const loading = document.getElementById("loading");
-    const info = document.getElementById("info");
-    const searchInput = document.getElementById("search");
-    const resultsBox = document.getElementById("results");
 
-    const allFilter = document.getElementById("allFilter");
-    const upperFilter = document.getElementById("upperFilter");
-    const lowerFilter = document.getElementById("lowerFilter");
-    const coreFilter = document.getElementById("coreFilter");
+    const muscleGroups = [
+      {
+        id: "back",
+        icon: "🔙",
+        name: "Cơ lưng",
+        english: "Back",
+        description:
+          "Nhóm cơ lưng giúp kéo, kéo xà, rowing, giữ tư thế và tạo độ dày lưng.",
+        muscles: [
+          {
+            vi: "Cơ lưng rộng",
+            en: "Latissimus dorsi",
+            keywords: ["latissimus dorsi", "lattisimus dorsi"],
+            info: "Cơ chính khi kéo ngang và kéo xà. Tập bằng Pull-up, Lat Pulldown, Barbell Row."
+          },
+          {
+            vi: "Cơ thang",
+            en: "Trapezius",
+            keywords: ["trapezius"],
+            info: "Cơ vùng trên lưng và cổ. Tập bằng Shrug, Face Pull, Row."
+          },
+          {
+            vi: "Cơ dựng sống",
+            en: "Erector spinae",
+            keywords: ["erector spinae", "spinalis", "longissimus", "iliocostalis"],
+            info: "Cơ giữ cột sống và hỗ trợ Deadlift, Row, Squat."
+          },
+          {
+            vi: "Cơ rhomboid",
+            en: "Rhomboid major / minor",
+            keywords: ["rhomboid"],
+            info: "Kéo bả vai về sau, quan trọng cho Row và tư thế lưng thẳng."
+          },
+          {
+            vi: "Cơ dưới bả vai",
+            en: "Teres major",
+            keywords: ["teres major"],
+            info: "Hỗ trợ kéo tay xuống và kéo ngang, thường hoạt động cùng cơ lưng rộng."
+          }
+        ]
+      },
+      {
+        id: "shoulders",
+        icon: "🎯",
+        name: "Cơ vai",
+        english: "Shoulders",
+        description:
+          "Cơ vai gồm 3 phần: trước, giữa và sau. Mỗi phần cần bài tập riêng.",
+        muscles: [
+          {
+            vi: "Cơ delta trước",
+            en: "Anterior deltoid",
+            keywords: ["anterior deltoid", "deltoid", "deltoideus"],
+            info: "Đẩy tạ lên trước, tham gia Bench Press và Overhead Press."
+          },
+          {
+            vi: "Cơ delta giữa",
+            en: "Lateral deltoid",
+            keywords: ["lateral deltoid", "deltoid", "deltoideus"],
+            info: "Nâng tay sang hai bên, tạo độ rộng vai. Tập bằng Lateral Raise."
+          },
+          {
+            vi: "Cơ delta sau",
+            en: "Posterior deltoid",
+            keywords: ["posterior deltoid", "deltoid", "deltoideus"],
+            info: "Kéo tay ra sau, quan trọng cho Row, Face Pull và Rear Delt Fly."
+          },
+          {
+            vi: "Cơ quay ngoài vai",
+            en: "Rotator cuff muscles",
+            keywords: ["supraspinatus", "infraspinatus", "teres minor", "subscapularis"],
+            info: "Nhóm cơ ổn định khớp vai. Nên warm-up nhẹ trước bài đẩy vai."
+          }
+        ]
+      },
+      {
+        id: "chest",
+        icon: "🫀",
+        name: "Cơ ngực",
+        english: "Chest",
+        description:
+          "Nhóm cơ ngực chính cho Bench Press, Push-up, Dumbbell Press và Fly.",
+        muscles: [
+          {
+            vi: "Cơ ngực lớn",
+            en: "Pectoralis major",
+            keywords: ["pectoralis major", "pectoralis"],
+            info: "Cơ ngực chính, gồm phần trên, giữa và dưới. Tập bằng Bench Press, Incline Press, Fly."
+          },
+          {
+            vi: "Cơ ngực nhỏ",
+            en: "Pectoralis minor",
+            keywords: ["pectoralis minor", "pectoralis"],
+            info: "Cơ nhỏ nằm dưới cơ ngực lớn, hỗ trợ ổn định vai và xương bả."
+          },
+          {
+            vi: "Cơ liên sườn",
+            en: "Intercostal muscles",
+            keywords: ["intercostal"],
+            info: "Các cơ giữa các xương sườn, hỗ trợ hô hấp và ổn định lồng ngực."
+          }
+        ]
+      },
+      {
+        id: "arms",
+        icon: "💪",
+        name: "Cơ tay",
+        english: "Arms",
+        description:
+          "Gồm cơ tay trước, tay sau và cẳng tay. Tập tay nên cân bằng cả kéo lẫn đẩy.",
+        muscles: [
+          {
+            vi: "Cơ nhị đầu cánh tay",
+            en: "Biceps brachii",
+            keywords: ["biceps brachii", "biceps"],
+            info: "Cơ tay trước. Tập bằng Curl, Hammer Curl, Chin-up."
+          },
+          {
+            vi: "Cơ cánh tay",
+            en: "Brachialis",
+            keywords: ["brachialis"],
+            info: "Cơ nằm dưới cơ nhị đầu, giúp tăng độ dày tay. Tập bằng Hammer Curl."
+          },
+          {
+            vi: "Cơ tam đầu cánh tay",
+            en: "Triceps brachii",
+            keywords: ["triceps brachii", "triceps"],
+            info: "Cơ tay sau, chiếm phần lớn thể tích cánh tay. Tập bằng Pushdown, Skull Crusher, Dip."
+          },
+          {
+            vi: "Cơ cẳng tay",
+            en: "Forearm muscles",
+            keywords: ["flexor", "extensor", "brachioradialis", "pronator", "supinator"],
+            info: "Nhóm cơ cẳng tay và cổ tay, quan trọng cho grip khi Deadlift, Row, Curl."
+          }
+        ]
+      },
+      {
+        id: "core",
+        icon: "🔥",
+        name: "Cơ bụng & Core",
+        english: "Abdominals & Core",
+        description:
+          "Core giúp ổn định thân người trong Squat, Deadlift, Row và các bài toàn thân.",
+        muscles: [
+          {
+            vi: "Cơ bụng thẳng",
+            en: "Rectus abdominis",
+            keywords: ["rectus abdominis"],
+            info: "Cơ bụng trước, tạo múi bụng. Tập bằng Crunch, Leg Raise, Hanging Knee Raise."
+          },
+          {
+            vi: "Cơ bụng chéo ngoài",
+            en: "External oblique",
+            keywords: ["external oblique", "obliquus externus"],
+            info: "Cơ hai bên hông bụng, giúp xoay và gập người. Tập bằng Russian Twist, Cable Woodchop."
+          },
+          {
+            vi: "Cơ bụng chéo trong",
+            en: "Internal oblique",
+            keywords: ["internal oblique", "obliquus internus"],
+            info: "Cơ sâu hơn dưới cơ bụng chéo ngoài, hỗ trợ xoay và ổn định thân."
+          },
+          {
+            vi: "Cơ bụng ngang",
+            en: "Transversus abdominis",
+            keywords: ["transversus abdominis"],
+            info: "Cơ core sâu nhất, giống “đai bụng tự nhiên”. Rất quan trọng khi giữ hơi trong Squat và Deadlift."
+          },
+          {
+            vi: "Cơ thắt lưng chậu",
+            en: "Psoas major / Iliacus",
+            keywords: ["psoas", "iliacus", "iliopsoas"],
+            info: "Nhóm cơ gập hông, tham gia Leg Raise, Running và nhiều bài core."
+          }
+        ]
+      },
+      {
+        id: "glutes",
+        icon: "🍑",
+        name: "Cơ mông",
+        english: "Glutes",
+        description:
+          "Cơ mông là nhóm cơ lớn và mạnh của cơ thể, quan trọng cho Squat, Hip Thrust và Deadlift.",
+        muscles: [
+          {
+            vi: "Cơ mông lớn",
+            en: "Gluteus maximus",
+            keywords: ["gluteus maximus", "gluteus"],
+            info: "Cơ mông chính, mạnh nhất khi Hip Thrust, Romanian Deadlift, Squat sâu."
+          },
+          {
+            vi: "Cơ mông giữa",
+            en: "Gluteus medius",
+            keywords: ["gluteus medius", "gluteus"],
+            info: "Cơ hông bên, giúp ổn định khung chậu. Tập bằng Abduction, Lateral Band Walk."
+          },
+          {
+            vi: "Cơ mông nhỏ",
+            en: "Gluteus minimus",
+            keywords: ["gluteus minimus", "gluteus"],
+            info: "Cơ nhỏ dưới cơ mông giữa, hỗ trợ ổn định hông khi đi, chạy và squat."
+          }
+        ]
+      },
+      {
+        id: "legs",
+        icon: "🦵",
+        name: "Cơ chân",
+        english: "Legs",
+        description:
+          "Nhóm cơ chân gồm đùi trước, đùi sau, mông, cẳng chân. Đây là nền tảng cho sức mạnh toàn thân.",
+        muscles: [
+          {
+            vi: "Cơ tứ đầu đùi",
+            en: "Quadriceps femoris",
+            keywords: ["quadriceps femoris", "quadriceps", "rectus femoris", "vastus"],
+            info: "Cơ đùi trước. Tập bằng Squat, Leg Press, Leg Extension."
+          },
+          {
+            vi: "Cơ gân kheo",
+            en: "Hamstrings",
+            keywords: ["biceps femoris", "semitendinosus", "semimembranosus", "hamstring"],
+            info: "Cơ đùi sau. Tập bằng Romanian Deadlift, Leg Curl, Good Morning."
+          },
+          {
+            vi: "Cơ khép đùi",
+            en: "Adductor muscles",
+            keywords: ["adductor"],
+            info: "Cơ mặt trong đùi, hỗ trợ Squat sâu và ổn định hông."
+          },
+          {
+            vi: "Cơ chân trước",
+            en: "Tibialis anterior",
+            keywords: ["tibialis anterior"],
+            info: "Cơ trước cẳng chân, hỗ trợ gập cổ chân và kiểm soát tiếp đất khi chạy."
+          },
+          {
+            vi: "Cơ bắp chân",
+            en: "Gastrocnemius / Soleus",
+            keywords: ["gastrocnemius", "soleus"],
+            info: "Cơ bắp chân. Tập bằng Calf Raise đứng hoặc ngồi."
+          }
+        ]
+      }
+    ];
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x08090d);
@@ -469,242 +691,6 @@
     let muscleMeshes = [];
     let selectedMesh = null;
 
-    const translations = {
-      "left gluteus maximus": "Cơ mông lớn trái",
-      "right gluteus maximus": "Cơ mông lớn phải",
-      "left gluteus medius": "Cơ mông giữa trái",
-      "right gluteus medius": "Cơ mông giữa phải",
-      "left pectoralis major": "Cơ ngực lớn trái",
-      "right pectoralis major": "Cơ ngực lớn phải",
-      "left pectoralis minor": "Cơ ngực nhỏ trái",
-      "right pectoralis minor": "Cơ ngực nhỏ phải",
-      "left rectus abdominis": "Cơ bụng thẳng trái",
-      "right rectus abdominis": "Cơ bụng thẳng phải",
-      "left external oblique": "Cơ bụng chéo ngoài trái",
-      "right external oblique": "Cơ bụng chéo ngoài phải",
-      "left internal oblique": "Cơ bụng chéo trong trái",
-      "right internal oblique": "Cơ bụng chéo trong phải",
-      "left deltoid": "Cơ delta trái",
-      "right deltoid": "Cơ delta phải",
-      "left trapezius": "Cơ thang trái",
-      "right trapezius": "Cơ thang phải",
-      "left latissimus dorsi": "Cơ lưng rộng trái",
-      "right latissimus dorsi": "Cơ lưng rộng phải",
-      "left biceps brachii": "Cơ nhị đầu cánh tay trái",
-      "right biceps brachii": "Cơ nhị đầu cánh tay phải",
-      "left triceps brachii": "Cơ tam đầu cánh tay trái",
-      "right triceps brachii": "Cơ tam đầu cánh tay phải",
-      "left brachialis": "Cơ cánh tay trái",
-      "right brachialis": "Cơ cánh tay phải",
-      "left quadriceps femoris": "Cơ tứ đầu đùi trái",
-      "right quadriceps femoris": "Cơ tứ đầu đùi phải",
-      "left hamstrings": "Cơ gân kheo trái",
-      "right hamstrings": "Cơ gân kheo phải",
-      "left gastrocnemius": "Cơ bụng chân trái",
-      "right gastrocnemius": "Cơ bụng chân phải",
-      "left soleus": "Cơ dép trái",
-      "right soleus": "Cơ dép phải",
-      "left tibialis anterior": "Cơ chày trước trái",
-      "right tibialis anterior": "Cơ chày trước phải",
-      "left sartorius": "Cơ may trái",
-      "right sartorius": "Cơ may phải",
-      "left adductor magnus": "Cơ khép lớn trái",
-      "right adductor magnus": "Cơ khép lớn phải",
-      "left erector spinae": "Cơ dựng sống trái",
-      "right erector spinae": "Cơ dựng sống phải",
-      "left psoas major": "Cơ thắt lưng chậu lớn trái",
-      "right psoas major": "Cơ thắt lưng chậu lớn phải",
-      "left iliacus": "Cơ chậu trái",
-      "right iliacus": "Cơ chậu phải",
-      "diaphragm": "Cơ hoành",
-
-      "left": "trái",
-      "right": "phải",
-      "anterior": "trước",
-      "posterior": "sau",
-      "superior": "trên",
-      "inferior": "dưới",
-      "medial": "trong",
-      "lateral": "ngoài",
-      "superficial": "nông",
-      "deep": "sâu",
-
-      "major": "lớn",
-      "minor": "nhỏ",
-      "maximus": "lớn nhất",
-      "minimus": "nhỏ nhất",
-      "longus": "dài",
-      "brevis": "ngắn",
-      "intermedius": "giữa",
-      "profundus": "sâu",
-      "superficialis": "nông",
-      "obliquus": "chéo",
-      "transversus": "ngang",
-      "rectus": "thẳng",
-
-      "flexor": "cơ gấp",
-      "extensor": "cơ duỗi",
-      "abductor": "cơ dạng",
-      "adductor": "cơ khép",
-      "rotator": "cơ xoay",
-      "levator": "cơ nâng",
-      "depressor": "cơ hạ",
-
-      "capitis": "đầu",
-      "cervicis": "cổ",
-      "thoracis": "ngực",
-      "lumborum": "thắt lưng",
-      "abdominis": "bụng",
-      "dorsi": "lưng",
-      "femoris": "đùi",
-      "cruris": "cẳng chân",
-      "brachii": "cánh tay",
-      "antebrachii": "cẳng tay",
-      "carpi": "cổ tay",
-      "digitorum": "ngón",
-      "pollicis": "ngón cái",
-      "hallucis": "ngón chân cái",
-
-      "pectoralis major": "cơ ngực lớn",
-      "pectoralis minor": "cơ ngực nhỏ",
-      "rectus abdominis": "cơ bụng thẳng",
-      "external oblique": "cơ bụng chéo ngoài",
-      "internal oblique": "cơ bụng chéo trong",
-      "transversus abdominis": "cơ bụng ngang",
-      "latissimus dorsi": "cơ lưng rộng",
-      "trapezius": "cơ thang",
-      "deltoid": "cơ delta",
-      "biceps brachii": "cơ nhị đầu cánh tay",
-      "triceps brachii": "cơ tam đầu cánh tay",
-      "brachialis": "cơ cánh tay",
-      "gluteus maximus": "cơ mông lớn",
-      "gluteus medius": "cơ mông giữa",
-      "quadriceps femoris": "cơ tứ đầu đùi",
-      "hamstrings": "cơ gân kheo",
-      "gastrocnemius": "cơ bụng chân",
-      "soleus": "cơ dép",
-      "tibialis anterior": "cơ chày trước",
-      "sartorius": "cơ may",
-      "adductor magnus": "cơ khép lớn",
-      "erector spinae": "cơ dựng sống",
-      "psoas major": "cơ thắt lưng chậu lớn",
-      "iliacus": "cơ chậu",
-      "diaphragm": "cơ hoành"
-    };
-
-    const vietnameseSearch = {
-      "cơ delta": "deltoid",
-      "cơ vai": "deltoid",
-      "vai": "deltoid",
-      "cơ ngực": "pectoralis",
-      "ngực": "pectoralis",
-      "cơ bụng": "abdominis",
-      "bụng": "abdominis",
-      "cơ lưng": "dorsi",
-      "lưng": "dorsi",
-      "cơ mông": "gluteus",
-      "mông": "gluteus",
-      "cơ đùi": "femoris",
-      "đùi": "femoris",
-      "cơ cánh tay": "brachii",
-      "cánh tay": "brachii",
-      "cơ tay": "brachii",
-      "cơ chân": "gastrocnemius",
-      "bắp chân": "gastrocnemius",
-      "cơ core": "abdominis",
-      "core": "abdominis",
-      "cơ bụng trước": "rectus abdominis",
-      "cơ bụng chéo": "oblique",
-      "cơ lưng rộng": "latissimus dorsi",
-      "cơ tam đầu": "triceps",
-      "cơ nhị đầu": "biceps"
-    };
-
-    function translateName(rawName) {
-      let name = String(rawName || "").trim();
-      const lower = name.toLowerCase();
-
-      const keys = Object.keys(translations)
-        .sort((a, b) => b.length - a.length);
-
-      for (const key of keys) {
-        if (lower === key) {
-          return capitalize(translations[key]);
-        }
-      }
-
-      let translated = name;
-
-      keys.forEach(key => {
-        const pattern = new RegExp("\\b" + key + "\\b", "gi");
-        translated = translated.replace(pattern, translations[key]);
-      });
-
-      return capitalize(translated);
-    }
-
-    function translateSearch(keyword) {
-      const text = keyword.trim().toLowerCase();
-
-      if (vietnameseSearch[text]) {
-        return vietnameseSearch[text];
-      }
-
-      for (const vietnamese in vietnameseSearch) {
-        if (text.includes(vietnamese)) {
-          return vietnameseSearch[vietnamese];
-        }
-      }
-
-      return text;
-    }
-
-    function capitalize(text) {
-      return text.charAt(0).toUpperCase() + text.slice(1);
-    }
-
-    function getMuscleRegion(name) {
-      const text = name.toLowerCase();
-
-      if (
-        text.includes("pectoral") ||
-        text.includes("deltoid") ||
-        text.includes("biceps") ||
-        text.includes("triceps") ||
-        text.includes("brachii") ||
-        text.includes("trapezius") ||
-        text.includes("latissimus") ||
-        text.includes("dorsi")
-      ) {
-        return "upper";
-      }
-
-      if (
-        text.includes("gluteus") ||
-        text.includes("femoris") ||
-        text.includes("hamstring") ||
-        text.includes("gastrocnemius") ||
-        text.includes("soleus") ||
-        text.includes("tibialis") ||
-        text.includes("sartorius") ||
-        text.includes("adductor")
-      ) {
-        return "lower";
-      }
-
-      if (
-        text.includes("abdominis") ||
-        text.includes("oblique") ||
-        text.includes("psoas") ||
-        text.includes("iliacus") ||
-        text.includes("diaphragm")
-      ) {
-        return "core";
-      }
-
-      return "other";
-    }
-
     loader.load(
       modelUrl,
       gltf => {
@@ -723,12 +709,8 @@
             return;
           }
 
-          const vietnameseName = translateName(originalName);
-
           child.userData.originalName = originalName;
-          child.userData.vietnameseName = vietnameseName;
-          child.userData.layer = layer;
-          child.userData.region = getMuscleRegion(originalName);
+          child.userData.lowerName = originalName.toLowerCase();
           child.userData.group = originalName
             .replace(/^(left|right)s+/i, "")
             .trim();
@@ -740,7 +722,6 @@
         fitCamera();
 
         loading.style.display = "none";
-        updateResults("");
       },
       undefined,
       error => {
@@ -779,93 +760,94 @@
       controls.update();
     }
 
-    function setRegionVisible(region) {
-      muscleMeshes.forEach(mesh => {
-        mesh.visible = region === "all" || mesh.userData.region === region;
-      });
-    }
+    function renderGroups(filter = "") {
+      const text = filter.trim().toLowerCase();
+      groupsBox.innerHTML = "";
 
-    allFilter.addEventListener("click", () => {
-      setFilter(allFilter);
-      setRegionVisible("all");
-    });
+      muscleGroups.forEach(group => {
+        const matchedMuscles = group.muscles.filter(muscle => {
+          const haystack = (
+            muscle.vi + " " +
+            muscle.en + " " +
+            group.name + " " +
+            group.english
+          ).toLowerCase();
 
-    upperFilter.addEventListener("click", () => {
-      setFilter(upperFilter);
-      setRegionVisible("upper");
-    });
-
-    lowerFilter.addEventListener("click", () => {
-      setFilter(lowerFilter);
-      setRegionVisible("lower");
-    });
-
-    coreFilter.addEventListener("click", () => {
-      setFilter(coreFilter);
-      setRegionVisible("core");
-    });
-
-    function setFilter(activeButton) {
-      [allFilter, upperFilter, lowerFilter, coreFilter].forEach(button => {
-        button.classList.remove("active");
-      });
-
-      activeButton.classList.add("active");
-    }
-
-    function updateResults(keyword) {
-      const text = keyword.trim().toLowerCase();
-      const searchKey = translateSearch(text);
-
-      const found = muscleMeshes
-        .filter(mesh => {
-          const original = mesh.userData.originalName.toLowerCase();
-          const vietnamese = mesh.userData.vietnameseName.toLowerCase();
-
-          return original.includes(searchKey) || vietnamese.includes(text);
-        })
-        .slice(0, 80);
-
-      resultsBox.innerHTML = "";
-
-      if (found.length === 0) {
-        resultsBox.innerHTML =
-          `<div class="result"><strong>Không tìm thấy cơ nào</strong><small>Thử “vai”, “ngực”, “lưng”, “mông” hoặc “đùi”.</small></div>`;
-        return;
-      }
-
-      found.forEach(mesh => {
-        const item = document.createElement("div");
-        item.className = "result";
-
-        item.innerHTML =
-          `<strong>${mesh.userData.vietnameseName}</strong>` +
-          `<small>(${mesh.userData.originalName})</small>`;
-
-        item.addEventListener("click", () => {
-          selectMesh(mesh);
+          return haystack.includes(text);
         });
 
-        resultsBox.appendChild(item);
+        if (text && matchedMuscles.length === 0) return;
+
+        const groupElement = document.createElement("div");
+        groupElement.className = "group" + (text ? " open" : "");
+
+        const head = document.createElement("button");
+        head.className = "group-head";
+
+        head.innerHTML =
+          `<span><span class="icon">${group.icon}</span> ${group.name}` +
+          `<small>${group.english}</small></span>` +
+          `<span class="arrow">▼</span>`;
+
+        head.addEventListener("click", () => {
+          groupElement.classList.toggle("open");
+        });
+
+        const musclesBox = document.createElement("div");
+        musclesBox.className = "muscles";
+
+        const list = text ? matchedMuscles : group.muscles;
+
+        list.forEach(muscle => {
+          const button = document.createElement("button");
+          button.className = "muscle";
+
+          button.innerHTML =
+            `<strong>${muscle.vi}</strong>` +
+            `<small>(${muscle.en})</small>`;
+
+          button.addEventListener("click", () => {
+            document.querySelectorAll(".muscle").forEach(item => {
+              item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+            showMuscleInfo(group, muscle);
+            highlightMuscles(muscle.keywords);
+          });
+
+          musclesBox.appendChild(button);
+        });
+
+        groupElement.appendChild(head);
+        groupElement.appendChild(musclesBox);
+        groupsBox.appendChild(groupElement);
       });
     }
 
-    searchInput.addEventListener("input", () => {
-      updateResults(searchInput.value);
-    });
+    function showMuscleInfo(group, muscle) {
+      detail.innerHTML =
+        `<h2>${muscle.vi}</h2>` +
+        `<span class="latin">(${muscle.en})</span>` +
+        `<p>${muscle.info}</p>` +
+        `<span class="badge">Nhóm: ${group.name} — ${group.english}</span>`;
+    }
 
-    function clearHighlight() {
+    function highlightMuscles(keywords) {
       muscleMeshes.forEach(mesh => {
-        mesh.material.color.set(0xd4544f);
-        mesh.material.emissive.set(0x000000);
+        const name = mesh.userData.lowerName;
+        const matched = keywords.some(keyword => name.includes(keyword));
+
+        if (matched) {
+          mesh.material.color.set(0xfacc15);
+          mesh.material.emissive.set(0x7c4a03);
+        } else {
+          mesh.material.color.set(0xd4544f);
+          mesh.material.emissive.set(0x000000);
+        }
       });
 
       removeLabel();
-    }
-
-    function highlightMesh(mesh) {
-      mesh.material.color.set(0xfacc15);
-      mesh.material.emissive.set(0x7c4a03);
     }
 
     function removeLabel() {
@@ -885,69 +867,12 @@
 
       const label = document.createElement("div");
       label.className = "label";
-      label.textContent = mesh.userData.vietnameseName;
+      label.textContent = mesh.userData.originalName;
 
       label.style.left = x + "px";
       label.style.top = y + "px";
 
       viewer.appendChild(label);
-    }
-
-    function selectMesh(mesh) {
-      clearHighlight();
-      highlightMesh(mesh);
-
-      selectedMesh = mesh;
-      createLabel(mesh);
-
-      const related = muscleMeshes.filter(item => {
-        return (
-          item !== mesh &&
-          item.userData.group === mesh.userData.group
-        );
-      });
-
-      const relatedNames = related
-        .map(item => item.userData.vietnameseName)
-        .slice(0, 12);
-
-      const layerName =
-        mesh.userData.layer === "deep muscles" ? "Cơ sâu" : "Cơ nông";
-
-      info.innerHTML =
-        `<h3>${mesh.userData.vietnameseName}</h3>` +
-        `<span class="latin">(${mesh.userData.originalName})</span>` +
-        `<div class="badges">` +
-        `<span class="badge">${layerName}</span>` +
-        `<span class="badge">${
-          mesh.userData.region === "upper" ? "Thân trên" :
-          mesh.userData.region === "lower" ? "Thân dưới" :
-          mesh.userData.region === "core" ? "Core / Bụng" : "Khác"
-        }</span>` +
-        `</div>` +
-        (relatedNames.length > 0
-          ? `<div class="group-title">Các cơ cùng nhóm</div>
-             <div class="group-list">${relatedNames.join(" • ")}</div>`
-          : `<div class="group-title">Ghi chú</div>
-             <div class="group-list">Đây là một cấu trúc cơ riêng biệt trong mô hình.</div>`);
-    }
-
-    function focusMesh(mesh) {
-      const box = new THREE.Box3().setFromObject(mesh);
-      const center = box.getCenter(new THREE.Vector3());
-      const size = box.getSize(new THREE.Vector3());
-
-      const maxDim = Math.max(size.x, size.y, size.z, 0.08);
-      const distance = maxDim / (2 * Math.tan((camera.fov * Math.PI) / 360));
-
-      camera.position.set(
-        center.x,
-        center.y + size.y * 0.1,
-        center.z + distance * 2.2
-      );
-
-      controls.target.copy(center);
-      controls.update();
     }
 
     const raycaster = new THREE.Raycaster();
@@ -964,8 +889,19 @@
       const hits = raycaster.intersectObjects(muscleMeshes, false);
 
       if (hits.length > 0) {
-        selectMesh(hits[0].object);
+        const mesh = hits[0].object;
+
+        highlightMuscles([mesh.userData.lowerName]);
+        createLabel(mesh);
+
+        detail.innerHTML =
+          `<h2>${mesh.userData.originalName}</h2>` +
+          `<p>Đây là một cấu trúc cơ trong mô hình. Hãy chọn nhóm cơ bên trái để xem phân loại và gợi ý bài tập.</p>`;
       }
+    });
+
+    searchInput.addEventListener("input", () => {
+      renderGroups(searchInput.value);
     });
 
     function animate() {
@@ -986,6 +922,8 @@
       camera.updateProjectionMatrix();
       renderer.setSize(viewer.clientWidth, viewer.clientHeight);
     });
+
+    renderGroups();
   </script>
 </body>
-  </html>
+</html>

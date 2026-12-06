@@ -18,7 +18,7 @@
       color: #fff;
       background: #070b14;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 350px 1fr;
     }
 
     @media (max-width: 850px) {
@@ -126,7 +126,7 @@
     .results {
       display: grid;
       gap: 8px;
-      max-height: 260px;
+      max-height: 240px;
       overflow-y: auto;
     }
 
@@ -151,7 +151,7 @@
       border: 1px solid rgba(255,255,255,.12);
       font-size: 13px;
       line-height: 1.6;
-      min-height: 120px;
+      min-height: 150px;
     }
 
     .tag {
@@ -171,6 +171,19 @@
     .muscle-tag {
       background: rgba(212,84,79,.2);
       color: #fca5a5;
+    }
+
+    .group-title {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .group-list {
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      line-height: 1.6;
     }
 
     #viewer {
@@ -198,6 +211,21 @@
       white-space: nowrap;
     }
 
+    .label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(250,204,21,.95);
+      color: #1f2937;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,.35);
+      z-index: 4;
+    }
+
     .loading {
       position: absolute;
       inset: 0;
@@ -216,8 +244,8 @@
   <aside class="sidebar">
     <h1>Giải phẫu cơ thể người 3D</h1>
     <p class="sub">
-      Khám phá hệ xương và hệ cơ của con người. Bật/tắt từng lớp, tìm kiếm
-      hoặc chạm vào bộ phận để xem tên tiếng Việt.
+      Tìm cơ hoặc xương bằng tiếng Việt. Khi chọn, bộ phận sẽ sáng màu vàng
+      và hiện chú thích trên mô hình.
     </p>
 
     <div class="layer">
@@ -248,13 +276,13 @@
       class="search"
       id="search"
       type="text"
-      placeholder="Tìm: cơ ngực, xương đùi, cột sống…"
+      placeholder="Tìm: cơ delta, vai, cơ ngực, xương đùi…"
     />
 
     <div class="results" id="results"></div>
 
     <div class="info" id="info">
-      Chạm vào một bộ phận trên mô hình để xem tên tiếng Việt.
+      Chạm vào một bộ phận hoặc tìm kiếm để xem thông tin.
     </div>
   </aside>
 
@@ -329,9 +357,36 @@
 
     let anatomy = null;
     let meshes = [];
+    let selectedMesh = null;
 
     const dictionary = {
-      // Hướng và vị trí
+      "left gluteus maximus": "Cơ mông lớn trái",
+      "right gluteus maximus": "Cơ mông lớn phải",
+      "left pectoralis major": "Cơ ngực lớn trái",
+      "right pectoralis major": "Cơ ngực lớn phải",
+      "left rectus abdominis": "Cơ bụng thẳng trái",
+      "right rectus abdominis": "Cơ bụng thẳng phải",
+      "left deltoid": "Cơ delta trái",
+      "right deltoid": "Cơ delta phải",
+      "left trapezius": "Cơ thang trái",
+      "right trapezius": "Cơ thang phải",
+      "left latissimus dorsi": "Cơ lưng rộng trái",
+      "right latissimus dorsi": "Cơ lưng rộng phải",
+      "left biceps brachii": "Cơ nhị đầu cánh tay trái",
+      "right biceps brachii": "Cơ nhị đầu cánh tay phải",
+      "left triceps brachii": "Cơ tam đầu cánh tay trái",
+      "right triceps brachii": "Cơ tam đầu cánh tay phải",
+      "left quadriceps femoris": "Cơ tứ đầu đùi trái",
+      "right quadriceps femoris": "Cơ tứ đầu đùi phải",
+      "left gastrocnemius": "Cơ bụng chân trái",
+      "right gastrocnemius": "Cơ bụng chân phải",
+      "left tibia": "Xương ống chân trái",
+      "right tibia": "Xương ống chân phải",
+      "left femur": "Xương đùi trái",
+      "right femur": "Xương đùi phải",
+      "left humerus": "Xương cánh tay trái",
+      "right humerus": "Xương cánh tay phải",
+
       "left": "trái",
       "right": "phải",
       "anterior": "trước",
@@ -343,7 +398,6 @@
       "superficial": "nông",
       "deep": "sâu",
 
-      // Tính chất cơ
       "major": "lớn",
       "minor": "nhỏ",
       "maximus": "lớn nhất",
@@ -357,7 +411,6 @@
       "transversus": "ngang",
       "rectus": "thẳng",
 
-      // Chức năng cơ
       "flexor": "cơ gấp",
       "extensor": "cơ duỗi",
       "abductor": "cơ dạng",
@@ -366,7 +419,6 @@
       "levator": "cơ nâng",
       "depressor": "cơ hạ",
 
-      // Vùng cơ thể
       "capitis": "đầu",
       "cervicis": "cổ",
       "thoracis": "ngực",
@@ -382,7 +434,6 @@
       "pollicis": "ngón cái",
       "hallucis": "ngón chân cái",
 
-      // Cơ phổ biến
       "pectoralis major": "cơ ngực lớn",
       "pectoralis minor": "cơ ngực nhỏ",
       "rectus abdominis": "cơ bụng thẳng",
@@ -409,7 +460,6 @@
       "iliacus": "cơ chậu",
       "diaphragm": "cơ hoành",
 
-      // Xương phổ biến
       "skull": "hộp sọ",
       "cranium": "hộp sọ",
       "mandible": "xương hàm dưới",
@@ -434,30 +484,70 @@
       "hand": "bàn tay"
     };
 
+    const vietnameseSearch = {
+      "cơ delta": "deltoid",
+      "cơ vai": "deltoid",
+      "vai": "deltoid",
+      "cơ ngực": "pectoralis",
+      "ngực": "pectoralis",
+      "cơ bụng": "abdominis",
+      "bụng": "abdominis",
+      "cơ lưng": "dorsi",
+      "lưng": "dorsi",
+      "cơ mông": "gluteus",
+      "mông": "gluteus",
+      "cơ đùi": "femoris",
+      "đùi": "femoris",
+      "cơ cánh tay": "brachii",
+      "cánh tay": "brachii",
+      "cơ chân": "gastrocnemius",
+      "bắp chân": "gastrocnemius",
+      "cột sống": "vertebra",
+      "xương đùi": "femur",
+      "xương sườn": "rib",
+      "xương chậu": "pelvis",
+      "hộp sọ": "skull",
+      "xương ống chân": "tibia",
+      "xương cánh tay": "humerus"
+    };
+
     function translateName(rawName) {
       let name = String(rawName || "").trim();
-
       const lower = name.toLowerCase();
 
-      // Ưu tiên dịch đúng cụm tên đầy đủ
-      const exactKeys = Object.keys(dictionary)
+      const keys = Object.keys(dictionary)
         .sort((a, b) => b.length - a.length);
 
-      for (const key of exactKeys) {
+      for (const key of keys) {
         if (lower === key) {
           return capitalize(dictionary[key]);
         }
       }
 
-      // Dịch các cụm/từ có trong tên
       let translated = name;
 
-      exactKeys.forEach(key => {
+      keys.forEach(key => {
         const pattern = new RegExp("\\b" + key + "\\b", "gi");
         translated = translated.replace(pattern, dictionary[key]);
       });
 
       return capitalize(translated);
+    }
+
+    function translateSearch(keyword) {
+      const text = keyword.trim().toLowerCase();
+
+      if (vietnameseSearch[text]) {
+        return vietnameseSearch[text];
+      }
+
+      for (const vietnamese in vietnameseSearch) {
+        if (text.includes(vietnamese)) {
+          return vietnameseSearch[vietnamese];
+        }
+      }
+
+      return text;
     }
 
     function capitalize(text) {
@@ -489,6 +579,7 @@
           child.userData.originalName = originalName;
           child.userData.vietnameseName = translateName(originalName);
           child.userData.layer = layer;
+          child.userData.group = data.group || originalName;
           child.userData.side = data.side || "";
           child.userData.tissue = data.tissue || "";
 
@@ -578,13 +669,17 @@
 
     function updateResults(keyword) {
       const text = keyword.trim().toLowerCase();
+      const searchKey = translateSearch(text);
 
       const found = meshes
         .filter(mesh => {
           const original = mesh.userData.originalName.toLowerCase();
           const vietnamese = mesh.userData.vietnameseName.toLowerCase();
 
-          return original.includes(text) || vietnamese.includes(text);
+          return (
+            original.includes(searchKey) ||
+            vietnamese.includes(text)
+          );
         })
         .slice(0, 80);
 
@@ -602,7 +697,7 @@
         item.textContent = mesh.userData.vietnameseName;
 
         item.addEventListener("click", () => {
-          focusMesh(mesh);
+          selectMesh(mesh);
         });
 
         resultsBox.appendChild(item);
@@ -612,6 +707,87 @@
     searchInput.addEventListener("input", () => {
       updateResults(searchInput.value);
     });
+
+    function clearHighlight() {
+      meshes.forEach(mesh => {
+        if (!mesh.material) return;
+
+        if (mesh.userData.layer === "skeleton") {
+          mesh.material.color.set(0xf3ead6);
+          mesh.material.emissive.set(0x000000);
+        } else {
+          mesh.material.color.set(0xd4544f);
+          mesh.material.emissive.set(0x000000);
+        }
+      });
+
+      removeLabel();
+    }
+
+    function highlightMesh(mesh) {
+      mesh.material.color.set(0xfacc15);
+      mesh.material.emissive.set(0x7c4a03);
+    }
+
+    function removeLabel() {
+      const oldLabel = document.querySelector(".label");
+      if (oldLabel) oldLabel.remove();
+    }
+
+    function createLabel(mesh) {
+      removeLabel();
+
+      const box = new THREE.Box3().setFromObject(mesh);
+      const center = box.getCenter(new THREE.Vector3());
+      const vector = center.clone().project(camera);
+
+      const x = (vector.x * 0.5 + 0.5) * viewer.clientWidth;
+      const y = (-vector.y * 0.5 + 0.5) * viewer.clientHeight;
+
+      const label = document.createElement("div");
+      label.className = "label";
+      label.textContent = mesh.userData.vietnameseName;
+
+      label.style.left = x + "px";
+      label.style.top = y + "px";
+
+      viewer.appendChild(label);
+    }
+
+    function selectMesh(mesh) {
+      clearHighlight();
+      highlightMesh(mesh);
+
+      selectedMesh = mesh;
+      createLabel(mesh);
+
+      const groupMeshes = meshes.filter(item => {
+        return (
+          item.userData.group === mesh.userData.group &&
+          item !== mesh
+        );
+      });
+
+      const groupNames = groupMeshes
+        .map(item => item.userData.vietnameseName)
+        .slice(0, 12);
+
+      const layer = getVietnameseLayer(mesh.userData.layer);
+
+      info.innerHTML =
+        `<strong>${mesh.userData.vietnameseName}</strong><br />` +
+        `Tên gốc: ${mesh.userData.originalName}<br />` +
+        `Nhóm: ${layer}<br />` +
+        `<span class="tag ${
+          mesh.userData.layer === "skeleton" ? "bone-tag" : "muscle-tag"
+        }">${layer}</span>` +
+        (groupNames.length > 0
+          ? `<div class="group-title">Các cơ cùng nhóm</div>
+             <div class="group-list">${groupNames.join(" • ")}</div>`
+          : "");
+
+      focusMesh(mesh);
+    }
 
     function focusMesh(mesh) {
       const box = new THREE.Box3().setFromObject(mesh);
@@ -629,16 +805,6 @@
 
       controls.target.copy(center);
       controls.update();
-
-      const layer = getVietnameseLayer(mesh.userData.layer);
-
-      info.innerHTML =
-        `<strong>${mesh.userData.vietnameseName}</strong><br />` +
-        `Tên gốc: ${mesh.userData.originalName}<br />` +
-        `Nhóm: ${layer}<br />` +
-        `<span class="tag ${
-          mesh.userData.layer === "skeleton" ? "bone-tag" : "muscle-tag"
-        }">${layer}</span>`;
     }
 
     const raycaster = new THREE.Raycaster();
@@ -655,12 +821,17 @@
       const hits = raycaster.intersectObjects(meshes, false);
 
       if (hits.length > 0) {
-        focusMesh(hits[0].object);
+        selectMesh(hits[0].object);
       }
     });
 
     function animate() {
       requestAnimationFrame(animate);
+
+      if (selectedMesh) {
+        createLabel(selectedMesh);
+      }
+
       controls.update();
       renderer.render(scene, camera);
     }

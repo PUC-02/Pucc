@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym Anatomy 3D — Học nhóm cơ</title>
+  <title>Gym Anatomy 3D — Học nhóm cơ & bài tập</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -169,7 +169,7 @@
       top: 86px;
       left: 18px;
       z-index: 15;
-      width: min(340px, calc(100% - 36px));
+      width: min(360px, calc(100% - 36px));
       max-height: calc(100vh - 190px);
       overflow-y: auto;
       padding: 18px;
@@ -255,6 +255,75 @@
       transform: translateY(-2px);
     }
 
+    .exercise-section {
+      margin-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 14px;
+    }
+
+    .exercise-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 10px;
+    }
+
+    .exercise {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 8px;
+    }
+
+    .exercise-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255,255,255,.07);
+      font-size: 18px;
+    }
+
+    .exercise strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .exercise small {
+      display: block;
+      margin-top: 3px;
+      color: rgba(255,255,255,.55);
+      font-size: 11px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .tag.calisthenics {
+      background: rgba(34,197,94,.16);
+      color: #4ade80;
+    }
+
+    .tag.gym {
+      background: rgba(59,130,246,.16);
+      color: #60a5fa;
+    }
+
     .hint {
       position: absolute;
       bottom: 18px;
@@ -293,7 +362,7 @@
       <div class="logo-icon">💪</div>
       <div>
         <h1>Gym Anatomy</h1>
-        <small>Học nhóm cơ</small>
+        <small>Học nhóm cơ • Bài tập</small>
       </div>
     </div>
 
@@ -324,6 +393,7 @@
       </div>
       <p id="noteText"></p>
       <div class="chips" id="noteChips"></div>
+      <div id="exerciseBox"></div>
     </div>
 
     <div class="hint">1 ngón: xoay • 2 ngón: zoom</div>
@@ -351,6 +421,7 @@
     const noteLatin = document.getElementById("noteLatin");
     const noteText = document.getElementById("noteText");
     const noteChips = document.getElementById("noteChips");
+    const exerciseBox = document.getElementById("exerciseBox");
     const closeNote = document.getElementById("closeNote");
 
     const groupButtons = document.querySelectorAll(".nav-btn");
@@ -372,22 +443,43 @@
         color: 0x22c55e,
         css: "#22c55e",
         description:
-          "Cơ lưng giúp kéo, giữ tư thế và tạo độ dày lưng. Bao gồm cơ lưng rộng, cơ thang, cơ dựng sống và rhomboid.",
+          "Cơ lưng giúp kéo, giữ tư thế và tạo độ dày lưng. Ưu tiên các bài kéo ngang và kéo dọc.",
         subgroups: [
           {
             name: "Cơ lưng rộng",
             english: "Latissimus dorsi",
-            keywords: ["latissimus dorsi", "lattisimus dorsi", "teres major"]
+            keywords: ["latissimus dorsi", "lattisimus dorsi", "teres major"],
+            note:
+              "Cơ lưng rộng là cơ chính khi kéo xà và kéo ngang. Ưu tiên Pull-up, Lat Pulldown, Barbell Row.",
+            exercises: [
+              { name: "Pull-up", type: "calisthenics", desc: "Kéo người lên xà, vai hạ xuống, ngực hướng về xà." },
+              { name: "Lat Pulldown", type: "gym", desc: "Kéo thanh xuống ngực, giữ lưng thẳng và siết cơ lưng." },
+              { name: "Barbell Row", type: "gym", desc: "Gập người, kéo tạ về bụng, không vồng lưng." }
+            ]
           },
           {
             name: "Cơ thang & Rhomboid",
             english: "Trapezius & Rhomboids",
-            keywords: ["trapezius", "rhomboid"]
+            keywords: ["trapezius", "rhomboid"],
+            note:
+              "Cơ thang và rhomboid kéo bả vai về sau, giúp tư thế lưng thẳng và ổn định vai.",
+            exercises: [
+              { name: "Face Pull", type: "gym", desc: "Kéo dây về mặt, xoay vai ra ngoài, siết bả vai." },
+              { name: "Shrug", type: "gym", desc: "Nâng vai lên cao, giữ cổ thẳng, không quay vai." },
+              { name: "Inverted Row", type: "calisthenics", desc: "Nằm dưới xà, kéo ngực lên xà, giữ thân thẳng." }
+            ]
           },
           {
             name: "Cơ dựng sống",
             english: "Erector spinae",
-            keywords: ["erector spinae", "spinalis", "longissimus", "iliocostalis"]
+            keywords: ["erector spinae", "spinalis", "longissimus", "iliocostalis"],
+            note:
+              "Cơ dựng sống giữ cột sống thẳng. Rất quan trọng cho Deadlift, Squat và Row.",
+            exercises: [
+              { name: "Deadlift", type: "gym", desc: "Gập hông, giữ lưng trung tính, đẩy sàn và đứng thẳng." },
+              { name: "Back Extension", type: "gym", desc: "Gập người xuống rồi nâng thân bằng cơ lưng dưới." },
+              { name: "Superman", type: "calisthenics", desc: "Nằm sấp, nâng tay và chân, siết lưng dưới." }
+            ]
           }
         ]
       },
@@ -403,17 +495,38 @@
           {
             name: "Cơ vai trước",
             english: "Anterior deltoid",
-            keywords: ["anterior deltoid", "deltoid", "deltoideus"]
+            keywords: ["anterior deltoid", "deltoid", "deltoideus"],
+            note:
+              "Cơ vai trước tham gia mạnh khi đẩy tạ lên và đẩy ngực. Không cần tập quá nhiều nếu đã Bench Press.",
+            exercises: [
+              { name: "Overhead Press", type: "gym", desc: "Đẩy tạ từ vai lên trên đầu, giữ core chặt." },
+              { name: "Pike Push-up", type: "calisthenics", desc: "Hông nâng cao, hạ đầu về phía tay, đẩy người lên." },
+              { name: "Front Raise", type: "gym", desc: "Nâng tạ trước mặt đến ngang vai." }
+            ]
           },
           {
             name: "Cơ vai giữa",
             english: "Lateral deltoid",
-            keywords: ["lateral deltoid", "deltoid", "deltoideus"]
+            keywords: ["lateral deltoid", "deltoid", "deltoideus"],
+            note:
+              "Cơ vai giữa tạo độ rộng vai. Ưu tiên Lateral Raise với tạ nhẹ, kiểm soát tốt.",
+            exercises: [
+              { name: "Lateral Raise", type: "gym", desc: "Nâng tay sang hai bên đến ngang vai, khuỷu hơi cong." },
+              { name: "Cable Lateral Raise", type: "gym", desc: "Kéo tay sang bên, giữ vai không nhún." },
+              { name: "Wall Walk", type: "calisthenics", desc: "Đi tay trên tường, tăng sức bền và kiểm soát vai." }
+            ]
           },
           {
             name: "Cơ vai sau",
             english: "Posterior deltoid",
-            keywords: ["posterior deltoid", "deltoid", "deltoideus"]
+            keywords: ["posterior deltoid", "deltoid", "deltoideus"],
+            note:
+              "Cơ vai sau thường bị bỏ quên nhưng rất quan trọng cho tư thế và sức khỏe vai.",
+            exercises: [
+              { name: "Face Pull", type: "gym", desc: "Kéo dây về mặt, khuỷu tay mở rộng, siết vai sau." },
+              { name: "Rear Delt Fly", type: "gym", desc: "Gập người, mở tay sang hai bên, siết vai sau." },
+              { name: "Australian Pull-up", type: "calisthenics", desc: "Kéo ngực lên xà thấp, giữ thân thẳng." }
+            ]
           }
         ]
       },
@@ -424,27 +537,53 @@
         color: 0xef4444,
         css: "#ef4444",
         description:
-          "Cơ ngực gồm phần trên, giữa và dưới. Cơ liên sườn hỗ trợ hô hấp và ổn định lồng ngực.",
+          "Cơ ngực gồm phần trên, giữa và dưới. Nên kết hợp đẩy ngang, đẩy dốc lên và đẩy dốc xuống.",
         subgroups: [
           {
             name: "Cơ ngực giữa",
             english: "Mid chest",
-            keywords: ["pectoralis major", "pectoralis"]
+            keywords: ["pectoralis major", "pectoralis"],
+            note:
+              "Phần giữa cơ ngực là vùng chính khi Bench Press và Push-up.",
+            exercises: [
+              { name: "Push-up", type: "calisthenics", desc: "Hạ ngực gần sàn, giữ thân thẳng, đẩy người lên." },
+              { name: "Barbell Bench Press", type: "gym", desc: "Hạ tạ xuống ngực, đẩy tạ lên, vai ổn định." },
+              { name: "Chest Fly", type: "gym", desc: "Mở tay rồi ép tạ/dây về phía trước, cảm giác căng ngực." }
+            ]
           },
           {
             name: "Cơ ngực trên",
             english: "Upper chest",
-            keywords: ["pectoralis major", "pectoralis", "clavicular"]
+            keywords: ["pectoralis major", "pectoralis", "clavicular"],
+            note:
+              "Cơ ngực trên cần Incline Press hoặc Push-up chân elevated.",
+            exercises: [
+              { name: "Incline Push-up", type: "calisthenics", desc: "Đặt tay cao hơn chân, tập trung phần ngực trên." },
+              { name: "Incline Dumbbell Press", type: "gym", desc: "Ghế dốc 30–45 độ, đẩy tạ lên trên." },
+              { name: "Incline Cable Fly", type: "gym", desc: "Kéo dây từ dưới lên, ép về phía trước." }
+            ]
           },
           {
             name: "Cơ ngực dưới",
             english: "Lower chest",
-            keywords: ["pectoralis major", "pectoralis", "sternal"]
+            keywords: ["pectoralis major", "pectoralis", "sternal"],
+            note:
+              "Cơ ngực dưới phát triển tốt với Decline Press, Dip và Push-up chân elevated.",
+            exercises: [
+              { name: "Dips", type: "calisthenics", desc: "Hạ người xuống rồi đẩy lên, nghiêng người nhẹ về trước." },
+              { name: "Decline Bench Press", type: "gym", desc: "Ghế dốc xuống, đẩy tạ từ ngực dưới lên." },
+              { name: "Decline Push-up", type: "calisthenics", desc: "Chân đặt cao hơn tay, tăng tải cho ngực dưới." }
+            ]
           },
           {
             name: "Cơ liên sườn",
             english: "Intercostal muscles",
-            keywords: ["intercostal"]
+            keywords: ["intercostal"],
+            note:
+              "Cơ liên sườn hỗ trợ hô hấp và ổn định lồng ngực, ít phải cô lập trực tiếp trong tập gym.",
+            exercises: [
+              { name: "Deep Breathing", type: "calisthenics", desc: "Hít sâu bằng bụng, thở ra chậm để kiểm soát lồng ngực." }
+            ]
           }
         ]
       },
@@ -455,22 +594,43 @@
         color: 0xa78bfa,
         css: "#a78bfa",
         description:
-          "Cơ tay gồm tay trước, tay sau và cẳng tay. Cần tập cân bằng để tay phát triển đầy đủ.",
+          "Cơ tay gồm tay trước, tay sau và cẳng tay. Nên tập cân bằng để tay phát triển đầy đủ.",
         subgroups: [
           {
             name: "Cơ tay trước",
             english: "Biceps & Brachialis",
-            keywords: ["biceps", "brachialis"]
+            keywords: ["biceps", "brachialis"],
+            note:
+              "Cơ tay trước gồm biceps và brachialis. Hammer Curl giúp phát triển brachialis, làm tay dày hơn.",
+            exercises: [
+              { name: "Chin-up", type: "calisthenics", desc: "Kéo người lên với lòng bàn tay hướng về mình." },
+              { name: "Barbell Curl", type: "gym", desc: "Gập khuỷu tay, nâng tạ lên, không vung người." },
+              { name: "Hammer Curl", type: "gym", desc: "Nắm tạ dọc, gập tay để tập brachialis và cẳng tay." }
+            ]
           },
           {
             name: "Cơ tay sau",
             english: "Triceps",
-            keywords: ["triceps"]
+            keywords: ["triceps"],
+            note:
+              "Cơ tay sau chiếm phần lớn thể tích cánh tay. Ưu tiên các bài đẩy và duỗi khuỷu.",
+            exercises: [
+              { name: "Dips", type: "calisthenics", desc: "Hạ người xuống rồi đẩy lên, khuỷu sát thân." },
+              { name: "Triceps Pushdown", type: "gym", desc: "Đẩy dây xuống, giữ khuỷu cố định." },
+              { name: "Skull Crusher", type: "gym", desc: "Hạ tạ về trán rồi duỗi khuỷu tay." }
+            ]
           },
           {
             name: "Cơ cẳng tay",
             english: "Forearms",
-            keywords: ["flexor", "extensor", "brachioradialis", "pronator", "supinator"]
+            keywords: ["flexor", "extensor", "brachioradialis", "pronator", "supinator"],
+            note:
+              "Cơ cẳng tay quyết định grip. Rất quan trọng khi Deadlift, Row, Pull-up và Carry.",
+            exercises: [
+              { name: "Dead Hang", type: "calisthenics", desc: "Treo trên xà để tăng sức bám và sức bền cẳng tay." },
+              { name: "Wrist Curl", type: "gym", desc: "Gập cổ tay với tạ nhẹ, tập cơ trước cẳng tay." },
+              { name: "Farmer Carry", type: "gym", desc: "Bê tạ nặng đi đều, giữ vai và core ổn định." }
+            ]
           }
         ]
       },
@@ -486,17 +646,38 @@
           {
             name: "Cơ bụng trước",
             english: "Rectus abdominis",
-            keywords: ["rectus abdominis"]
+            keywords: ["rectus abdominis"],
+            note:
+              "Cơ bụng trước tạo múi bụng. Muốn hiện rõ cần giảm mỡ thông qua dinh dưỡng và tập tổng thể.",
+            exercises: [
+              { name: "Hanging Knee Raise", type: "calisthenics", desc: "Treo xà, nâng đầu gối về ngực, không đung đưa." },
+              { name: "Cable Crunch", type: "gym", desc: "Quỳ xuống, gập cột sống để ép cơ bụng." },
+              { name: "Crunch", type: "calisthenics", desc: "Cuộn người lên, siết cơ bụng, không kéo cổ." }
+            ]
           },
           {
             name: "Cơ bụng chéo",
             english: "Obliques",
-            keywords: ["oblique", "obliquus"]
+            keywords: ["oblique", "obliquus"],
+            note:
+              "Cơ bụng chéo giúp xoay và chống xoay thân người, quan trọng cho sức mạnh toàn thân.",
+            exercises: [
+              { name: "Side Plank", type: "calisthenics", desc: "Nghiêng người, giữ hông cao, siết cơ hông và bụng bên." },
+              { name: "Cable Woodchop", type: "gym", desc: "Kéo dây chéo qua người, xoay hông và thân." },
+              { name: "Russian Twist", type: "calisthenics", desc: "Xoay thân người sang hai bên, giữ bụng siết." }
+            ]
           },
           {
             name: "Core sâu",
             english: "Deep core",
-            keywords: ["transversus abdominis", "psoas", "iliacus", "diaphragm"]
+            keywords: ["transversus abdominis", "psoas", "iliacus", "diaphragm"],
+            note:
+              "Core sâu giúp tạo áp lực bụng, bảo vệ cột sống khi Squat và Deadlift nặng.",
+            exercises: [
+              { name: "Plank", type: "calisthenics", desc: "Giữ thân thẳng, siết bụng và mông, không võng lưng." },
+              { name: "Dead Bug", type: "calisthenics", desc: "Nằm ngửa, duỗi tay chân đối diện, giữ lưng ép sàn." },
+              { name: "Ab Wheel Rollout", type: "calisthenics", desc: "Đẩy bánh lăn ra trước, giữ lưng không võng." }
+            ]
           }
         ]
       },
@@ -512,22 +693,50 @@
           {
             name: "Cơ đùi trước",
             english: "Quadriceps",
-            keywords: ["quadriceps", "rectus femoris", "vastus"]
+            keywords: ["quadriceps", "rectus femoris", "vastus"],
+            note:
+              "Cơ đùi trước là cơ chính khi Squat, Leg Press và Leg Extension.",
+            exercises: [
+              { name: "Bodyweight Squat", type: "calisthenics", desc: "Hạ hông xuống, ngực thẳng, gối đi cùng hướng chân." },
+              { name: "Barbell Squat", type: "gym", desc: "Hạ hông xuống đến sâu vừa đủ, giữ lưng trung tính." },
+              { name: "Leg Press", type: "gym", desc: "Đẩy đệm bằng chân, không khóa gối hoàn toàn." }
+            ]
           },
           {
             name: "Cơ đùi sau",
             english: "Hamstrings",
-            keywords: ["biceps femoris", "semitendinosus", "semimembranosus", "hamstring"]
+            keywords: ["biceps femoris", "semitendinosus", "semimembranosus", "hamstring"],
+            note:
+              "Cơ đùi sau quan trọng cho Deadlift, Sprint và phòng tránh chấn thương gân kheo.",
+            exercises: [
+              { name: "Nordic Curl", type: "calisthenics", desc: "Hạ người xuống từ từ bằng cơ đùi sau, giữ kiểm soát." },
+              { name: "Romanian Deadlift", type: "gym", desc: "Gập hông, hạ tạ dọc chân, cảm giác căng đùi sau." },
+              { name: "Leg Curl", type: "gym", desc: "Gập gối, kéo tạ về phía mông." }
+            ]
           },
           {
             name: "Cơ mông",
             english: "Glutes",
-            keywords: ["gluteus", "gluteus maximus", "gluteus medius", "gluteus minimus"]
+            keywords: ["gluteus", "gluteus maximus", "gluteus medius", "gluteus minimus"],
+            note:
+              "Cơ mông lớn là cơ mạnh nhất cơ thể. Hip Thrust và Romanian Deadlift là hai bài ưu tiên.",
+            exercises: [
+              { name: "Glute Bridge", type: "calisthenics", desc: "Nằm ngửa, nâng hông lên, siết mông ở đỉnh." },
+              { name: "Hip Thrust", type: "gym", desc: "Đẩy hông lên cao, siết mông mạnh ở đỉnh chuyển động." },
+              { name: "Bulgarian Split Squat", type: "gym", desc: "Một chân sau đặt lên ghế, hạ người xuống và đứng lên." }
+            ]
           },
           {
             name: "Cơ bắp chân",
             english: "Calves",
-            keywords: ["gastrocnemius", "soleus"]
+            keywords: ["gastrocnemius", "soleus"],
+            note:
+              "Cơ bắp chân gồm gastrocnemius và soleus. Nên tập cả gối thẳng và gối gập.",
+            exercises: [
+              { name: "Calf Raise", type: "calisthenics", desc: "Nâng gót chân cao nhất có thể, hạ từ từ." },
+              { name: "Standing Calf Raise", type: "gym", desc: "Đứng nâng gót, tập chủ yếu gastrocnemius." },
+              { name: "Seated Calf Raise", type: "gym", desc: "Ngồi nâng gót, tập chủ yếu soleus." }
+            ]
           }
         ]
       }
@@ -733,6 +942,35 @@
       return null;
     }
 
+    function renderExercises(subgroup) {
+      if (!subgroup || !subgroup.exercises) {
+        exerciseBox.innerHTML = "";
+        return;
+      }
+
+      exerciseBox.innerHTML =
+        `<div class="exercise-section">` +
+        `<div class="exercise-title">Bài tập ưu tiên</div>` +
+        subgroup.exercises
+          .map(
+            exercise =>
+              `<div class="exercise">
+                <div class="exercise-icon">🏋️</div>
+                <div>
+                  <strong>${exercise.name}</strong>
+                  <small>${exercise.desc}</small>
+                  <span class="tag ${
+                    exercise.type === "calisthenics" ? "calisthenics" : "gym"
+                  }">
+                    ${exercise.type === "calisthenics" ? "Calisthenics" : "Gym"}
+                  </span>
+                </div>
+              </div>`
+          )
+          .join("") +
+        `</div>`;
+    }
+
     function selectGroup(groupId) {
       groupButtons.forEach(button => {
         button.classList.toggle("active", button.dataset.group === groupId);
@@ -778,6 +1016,7 @@
           `<span class="chip" style="background:#06b6d4;color:#0b0b0f">Cơ bụng & Core</span>` +
           `<span class="chip" style="background:#ec4899;color:#0b0b0f">Cơ chân & Mông</span>`;
 
+        exerciseBox.innerHTML = "";
         return;
       }
 
@@ -807,6 +1046,8 @@
         )
         .join("");
 
+      exerciseBox.innerHTML = "";
+
       noteChips.querySelectorAll(".chip").forEach(chip => {
         chip.addEventListener("click", () => {
           const index = Number(chip.dataset.subgroup);
@@ -833,10 +1074,11 @@
       note.classList.add("show");
       noteTitle.textContent = subgroup.name;
       noteLatin.textContent = `(${subgroup.english})`;
-      noteText.textContent =
-        `Đây là nhóm con của ${group.name}. Các cơ thuộc nhóm này được tô màu ${group.css} trên mô hình.`;
+      noteText.textContent = subgroup.note;
 
       noteChips.innerHTML = "";
+
+      renderExercises(subgroup);
     }
 
     closeNote.addEventListener("click", () => {
@@ -878,7 +1120,9 @@
         noteText.textContent =
           `Bạn đang chọn cơ: ${mesh.userData.originalName}. ` +
           `Cơ này thuộc nhóm ${group.name}.`;
+
         noteChips.innerHTML = "";
+        exerciseBox.innerHTML = "";
       }
     });
 

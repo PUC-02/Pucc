@@ -3,187 +3,256 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giải phẫu cơ thể người 3D</title>
+  <title>Gym Anatomy 3D — Học cơ khi tập luyện</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: system-ui, sans-serif;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      color: #fff;
-      background: #070b14;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, .18), transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(239, 68, 68, .16), transparent 42%),
+        #08090d;
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 360px 1fr;
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 900px) {
       body {
         grid-template-columns: 1fr;
       }
 
       .sidebar {
         border-right: none;
-        border-bottom: 1px solid rgba(255,255,255,.12);
+        border-bottom: 1px solid rgba(255,255,255,.1);
       }
 
       #viewer {
-        min-height: 75vh;
+        min-height: 78vh;
       }
     }
 
     .sidebar {
-      padding: 22px;
-      background: rgba(255,255,255,.05);
-      border-right: 1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(16px);
+      padding: 26px 22px;
+      background: rgba(10, 11, 16, .82);
+      border-right: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
       overflow-y: auto;
     }
 
-    h1 {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-    }
-
-    .sub {
-      color: rgba(255,255,255,.65);
-      font-size: 13px;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .layer {
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      padding: 13px;
+      margin-bottom: 22px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
       border-radius: 14px;
-      background: rgba(255,255,255,.07);
-      border: 1px solid rgba(255,255,255,.12);
-      margin-bottom: 10px;
+      font-size: 22px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      box-shadow: 0 10px 25px rgba(239,68,68,.3);
     }
 
-    .layer strong {
-      font-size: 14px;
+    .brand h1 {
+      font-family: "Anton", sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      line-height: 1;
     }
 
-    .layer small {
+    .brand span {
       display: block;
-      color: rgba(255,255,255,.55);
+      margin-top: 4px;
+      font-family: "Be Vietnam Pro", sans-serif;
       font-size: 11px;
-      margin-top: 3px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,.55);
+      text-transform: uppercase;
     }
 
-    .switch {
-      position: relative;
-      width: 50px;
-      height: 27px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.15);
-      border: none;
+    .hero {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245,158,11,.16), rgba(239,68,68,.12));
+      border: 1px solid rgba(245,158,11,.25);
+      margin-bottom: 22px;
+    }
+
+    .hero h2 {
+      font-family: "Anton", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,.72);
+      line-height: 1.65;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter {
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,.75);
       cursor: pointer;
-      transition: .25s;
-      flex-shrink: 0;
+      transition: .2s;
+      text-align: center;
     }
 
-    .switch.on {
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-    }
-
-    .switch::after {
-      content: "";
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: white;
-      transition: .25s;
-    }
-
-    .switch.on::after {
-      transform: translateX(23px);
+    .filter.active {
+      color: #fff;
+      border-color: rgba(245,158,11,.65);
+      background: rgba(245,158,11,.16);
+      box-shadow: 0 0 0 3px rgba(245,158,11,.12);
     }
 
     .search {
       width: 100%;
-      padding: 12px 14px;
-      margin: 16px 0 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.2);
-      background: rgba(255,255,255,.08);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.07);
       color: #fff;
       font-size: 15px;
       outline: none;
+      transition: .2s;
+    }
+
+    .search:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245,158,11,.14);
+    }
+
+    .search-note {
+      margin: 10px 0 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,.5);
     }
 
     .results {
       display: grid;
-      gap: 8px;
-      max-height: 240px;
+      gap: 9px;
+      max-height: 300px;
       overflow-y: auto;
+      padding-right: 4px;
     }
 
     .result {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.1);
-      font-size: 13px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.09);
       cursor: pointer;
+      transition: .2s;
     }
 
     .result:hover {
-      background: rgba(96,165,250,.2);
+      border-color: rgba(245,158,11,.5);
+      background: rgba(245,158,11,.1);
+      transform: translateX(3px);
+    }
+
+    .result strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .result small {
+      display: block;
+      margin-top: 3px;
+      color: rgba(255,255,255,.55);
+      font-size: 11px;
     }
 
     .info {
-      margin-top: 18px;
-      padding: 15px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.07);
-      border: 1px solid rgba(255,255,255,.12);
-      font-size: 13px;
-      line-height: 1.6;
-      min-height: 150px;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+      min-height: 210px;
     }
 
-    .tag {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 10px;
+    .info h3 {
+      font-family: "Anton", sans-serif;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      color: #fbbf24;
+    }
+
+    .latin {
+      display: block;
+      margin-top: 5px;
+      color: rgba(255,255,255,.6);
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-    }
-
-    .bone-tag {
-      background: rgba(243,234,214,.18);
-      color: #f3ead6;
-    }
-
-    .muscle-tag {
-      background: rgba(212,84,79,.2);
-      color: #fca5a5;
+      background: rgba(245,158,11,.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245,158,11,.3);
     }
 
     .group-title {
-      margin-top: 12px;
-      font-weight: 700;
-      font-size: 13px;
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
     }
 
     .group-list {
-      margin-top: 6px;
-      font-size: 12px;
-      color: rgba(255,255,255,.75);
-      line-height: 1.6;
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(255,255,255,.8);
     }
 
     #viewer {
@@ -197,33 +266,49 @@
       height: 100%;
     }
 
+    .viewer-top {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 3;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(8,9,13,.75);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+    }
+
     .hint {
       position: absolute;
-      bottom: 16px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 8px 15px;
+      z-index: 3;
+      padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(0,0,0,.5);
-      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(8,9,13,.75);
+      border: 1px solid rgba(255,255,255,.12);
       font-size: 11px;
-      color: rgba(255,255,255,.8);
+      color: rgba(255,255,255,.75);
       white-space: nowrap;
+      backdrop-filter: blur(10px);
     }
 
     .label {
       position: absolute;
       transform: translate(-50%, -50%);
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(250,204,21,.95);
-      color: #1f2937;
+      z-index: 4;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #0b0b0f;
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
       pointer-events: none;
-      box-shadow: 0 8px 20px rgba(0,0,0,.35);
-      z-index: 4;
+      box-shadow: 0 12px 30px rgba(239,68,68,.4);
     }
 
     .loading {
@@ -231,66 +316,86 @@
       inset: 0;
       display: grid;
       place-items: center;
-      background: rgba(7,11,20,.96);
-      font-size: 16px;
+      background: rgba(8,9,13,.96);
       z-index: 5;
       text-align: center;
-      padding: 20px;
+      padding: 24px;
+    }
+
+    .loading h2 {
+      font-family: "Anton", sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .loading p {
+      margin-top: 10px;
+      color: rgba(255,255,255,.6);
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
 
   <aside class="sidebar">
-    <h1>Giải phẫu cơ thể người 3D</h1>
-    <p class="sub">
-      Tìm cơ hoặc xương bằng tiếng Việt. Khi chọn, bộ phận sẽ sáng màu vàng
-      và hiện chú thích trên mô hình.
-    </p>
-
-    <div class="layer">
+    <div class="brand">
+      <div class="brand-icon">💪</div>
       <div>
-        <strong>Hệ xương</strong>
-        <small>Sọ, cột sống, sườn, chậu, chi</small>
+        <h1>Gym Anatomy</h1>
+        <span>Học cơ • Tập đúng • Phát triển tốt</span>
       </div>
-      <button class="switch on" id="boneToggle"></button>
     </div>
 
-    <div class="layer">
-      <div>
-        <strong>Cơ nông</strong>
-        <small>Cơ nằm gần bề mặt cơ thể</small>
-      </div>
-      <button class="switch on" id="superficialToggle"></button>
+    <div class="hero">
+      <h2>Khám phá nhóm cơ</h2>
+      <p>
+        Tìm cơ bằng tiếng Việt, chạm vào cơ trên mô hình để làm sáng và xem
+        tên tiếng Việt kèm tên gốc tiếng Anh/Latin.
+      </p>
     </div>
 
-    <div class="layer">
-      <div>
-        <strong>Cơ sâu</strong>
-        <small>Cơ nằm sâu, gần xương</small>
-      </div>
-      <button class="switch on" id="deepToggle"></button>
+    <div class="filters">
+      <button class="filter active" id="allFilter">Tất cả cơ</button>
+      <button class="filter" id="upperFilter">Cơ thân trên</button>
+      <button class="filter" id="lowerFilter">Cơ thân dưới</button>
+      <button class="filter" id="coreFilter">Cơ core / bụng</button>
     </div>
 
     <input
       class="search"
       id="search"
       type="text"
-      placeholder="Tìm: cơ delta, vai, cơ ngực, xương đùi…"
+      placeholder="Tìm: cơ delta, vai, ngực, lưng, mông, đùi…"
     />
+
+    <div class="search-note">
+      Gõ tên tiếng Việt hoặc tên Latin, ví dụ: “cơ delta”, “cơ ngực”, “deltoid”.
+    </div>
 
     <div class="results" id="results"></div>
 
     <div class="info" id="info">
-      Chạm vào một bộ phận hoặc tìm kiếm để xem thông tin.
+      <h3>Chọn một nhóm cơ</h3>
+      <p style="margin-top: 10px; color: rgba(255,255,255,.65); font-size: 13px;">
+        Chạm vào cơ trên mô hình hoặc dùng ô tìm kiếm để xem tên, nhóm cơ và
+        các cơ liên quan.
+      </p>
     </div>
   </aside>
 
   <main id="viewer">
-    <div class="loading" id="loading">
-      Đang tải mô hình giải phẫu 3D…<br />
-      Dung lượng khoảng 5,7 MB, vui lòng đợi.
+    <div class="viewer-top">
+      🎯 Chế độ: <strong>Hệ cơ cho tập gym</strong>
     </div>
+
+    <div class="loading" id="loading">
+      <div>
+        <h2>Đang tải mô hình cơ</h2>
+        <p>Dung lượng khoảng 5,7 MB. Vui lòng đợi vài giây.</p>
+      </div>
+    </div>
+
     <div class="hint">1 ngón: xoay • 2 ngón: zoom</div>
   </main>
 
@@ -315,8 +420,13 @@
     const searchInput = document.getElementById("search");
     const resultsBox = document.getElementById("results");
 
+    const allFilter = document.getElementById("allFilter");
+    const upperFilter = document.getElementById("upperFilter");
+    const lowerFilter = document.getElementById("lowerFilter");
+    const coreFilter = document.getElementById("coreFilter");
+
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x070b14);
+    scene.background = new THREE.Color(0x08090d);
 
     const camera = new THREE.PerspectiveCamera(
       45,
@@ -342,13 +452,13 @@
 
     scene.add(new THREE.AmbientLight(0xffffff, 0.95));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
     keyLight.position.set(3, 5, 4);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.5);
-    rimLight.position.set(-4, 3, -3);
-    scene.add(rimLight);
+    const warmLight = new THREE.DirectionalLight(0xf59e0b, 1.2);
+    warmLight.position.set(-4, 2, -3);
+    scene.add(warmLight);
 
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
@@ -356,16 +466,24 @@
       "https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb";
 
     let anatomy = null;
-    let meshes = [];
+    let muscleMeshes = [];
     let selectedMesh = null;
 
-    const dictionary = {
+    const translations = {
       "left gluteus maximus": "Cơ mông lớn trái",
       "right gluteus maximus": "Cơ mông lớn phải",
+      "left gluteus medius": "Cơ mông giữa trái",
+      "right gluteus medius": "Cơ mông giữa phải",
       "left pectoralis major": "Cơ ngực lớn trái",
       "right pectoralis major": "Cơ ngực lớn phải",
+      "left pectoralis minor": "Cơ ngực nhỏ trái",
+      "right pectoralis minor": "Cơ ngực nhỏ phải",
       "left rectus abdominis": "Cơ bụng thẳng trái",
       "right rectus abdominis": "Cơ bụng thẳng phải",
+      "left external oblique": "Cơ bụng chéo ngoài trái",
+      "right external oblique": "Cơ bụng chéo ngoài phải",
+      "left internal oblique": "Cơ bụng chéo trong trái",
+      "right internal oblique": "Cơ bụng chéo trong phải",
       "left deltoid": "Cơ delta trái",
       "right deltoid": "Cơ delta phải",
       "left trapezius": "Cơ thang trái",
@@ -376,16 +494,29 @@
       "right biceps brachii": "Cơ nhị đầu cánh tay phải",
       "left triceps brachii": "Cơ tam đầu cánh tay trái",
       "right triceps brachii": "Cơ tam đầu cánh tay phải",
+      "left brachialis": "Cơ cánh tay trái",
+      "right brachialis": "Cơ cánh tay phải",
       "left quadriceps femoris": "Cơ tứ đầu đùi trái",
       "right quadriceps femoris": "Cơ tứ đầu đùi phải",
+      "left hamstrings": "Cơ gân kheo trái",
+      "right hamstrings": "Cơ gân kheo phải",
       "left gastrocnemius": "Cơ bụng chân trái",
       "right gastrocnemius": "Cơ bụng chân phải",
-      "left tibia": "Xương ống chân trái",
-      "right tibia": "Xương ống chân phải",
-      "left femur": "Xương đùi trái",
-      "right femur": "Xương đùi phải",
-      "left humerus": "Xương cánh tay trái",
-      "right humerus": "Xương cánh tay phải",
+      "left soleus": "Cơ dép trái",
+      "right soleus": "Cơ dép phải",
+      "left tibialis anterior": "Cơ chày trước trái",
+      "right tibialis anterior": "Cơ chày trước phải",
+      "left sartorius": "Cơ may trái",
+      "right sartorius": "Cơ may phải",
+      "left adductor magnus": "Cơ khép lớn trái",
+      "right adductor magnus": "Cơ khép lớn phải",
+      "left erector spinae": "Cơ dựng sống trái",
+      "right erector spinae": "Cơ dựng sống phải",
+      "left psoas major": "Cơ thắt lưng chậu lớn trái",
+      "right psoas major": "Cơ thắt lưng chậu lớn phải",
+      "left iliacus": "Cơ chậu trái",
+      "right iliacus": "Cơ chậu phải",
+      "diaphragm": "Cơ hoành",
 
       "left": "trái",
       "right": "phải",
@@ -458,30 +589,7 @@
       "erector spinae": "cơ dựng sống",
       "psoas major": "cơ thắt lưng chậu lớn",
       "iliacus": "cơ chậu",
-      "diaphragm": "cơ hoành",
-
-      "skull": "hộp sọ",
-      "cranium": "hộp sọ",
-      "mandible": "xương hàm dưới",
-      "maxilla": "xương hàm trên",
-      "vertebra": "đốt sống",
-      "vertebrae": "các đốt sống",
-      "spine": "cột sống",
-      "rib": "xương sườn",
-      "ribs": "các xương sườn",
-      "sternum": "xương ức",
-      "clavicle": "xương đòn",
-      "scapula": "xương bả vai",
-      "humerus": "xương cánh tay",
-      "radius": "xương quay",
-      "ulna": "xương trụ",
-      "pelvis": "khung chậu",
-      "femur": "xương đùi",
-      "patella": "xương bánh chè",
-      "tibia": "xương ống chân",
-      "fibula": "xương mác",
-      "foot": "bàn chân",
-      "hand": "bàn tay"
+      "diaphragm": "cơ hoành"
     };
 
     const vietnameseSearch = {
@@ -500,27 +608,28 @@
       "đùi": "femoris",
       "cơ cánh tay": "brachii",
       "cánh tay": "brachii",
+      "cơ tay": "brachii",
       "cơ chân": "gastrocnemius",
       "bắp chân": "gastrocnemius",
-      "cột sống": "vertebra",
-      "xương đùi": "femur",
-      "xương sườn": "rib",
-      "xương chậu": "pelvis",
-      "hộp sọ": "skull",
-      "xương ống chân": "tibia",
-      "xương cánh tay": "humerus"
+      "cơ core": "abdominis",
+      "core": "abdominis",
+      "cơ bụng trước": "rectus abdominis",
+      "cơ bụng chéo": "oblique",
+      "cơ lưng rộng": "latissimus dorsi",
+      "cơ tam đầu": "triceps",
+      "cơ nhị đầu": "biceps"
     };
 
     function translateName(rawName) {
       let name = String(rawName || "").trim();
       const lower = name.toLowerCase();
 
-      const keys = Object.keys(dictionary)
+      const keys = Object.keys(translations)
         .sort((a, b) => b.length - a.length);
 
       for (const key of keys) {
         if (lower === key) {
-          return capitalize(dictionary[key]);
+          return capitalize(translations[key]);
         }
       }
 
@@ -528,7 +637,7 @@
 
       keys.forEach(key => {
         const pattern = new RegExp("\\b" + key + "\\b", "gi");
-        translated = translated.replace(pattern, dictionary[key]);
+        translated = translated.replace(pattern, translations[key]);
       });
 
       return capitalize(translated);
@@ -554,11 +663,46 @@
       return text.charAt(0).toUpperCase() + text.slice(1);
     }
 
-    function getVietnameseLayer(layer) {
-      if (layer === "skeleton") return "Hệ xương";
-      if (layer === "deep muscles") return "Cơ sâu";
-      if (layer === "superficial muscles") return "Cơ nông";
-      return "Bộ phận";
+    function getMuscleRegion(name) {
+      const text = name.toLowerCase();
+
+      if (
+        text.includes("pectoral") ||
+        text.includes("deltoid") ||
+        text.includes("biceps") ||
+        text.includes("triceps") ||
+        text.includes("brachii") ||
+        text.includes("trapezius") ||
+        text.includes("latissimus") ||
+        text.includes("dorsi")
+      ) {
+        return "upper";
+      }
+
+      if (
+        text.includes("gluteus") ||
+        text.includes("femoris") ||
+        text.includes("hamstring") ||
+        text.includes("gastrocnemius") ||
+        text.includes("soleus") ||
+        text.includes("tibialis") ||
+        text.includes("sartorius") ||
+        text.includes("adductor")
+      ) {
+        return "lower";
+      }
+
+      if (
+        text.includes("abdominis") ||
+        text.includes("oblique") ||
+        text.includes("psoas") ||
+        text.includes("iliacus") ||
+        text.includes("diaphragm")
+      ) {
+        return "core";
+      }
+
+      return "other";
     }
 
     loader.load(
@@ -571,19 +715,25 @@
           if (!child.isMesh) return;
 
           const data = child.userData || {};
-          const originalName =
-            data.name || child.name || "Bộ phận chưa đặt tên";
+          const layer = data.layer || "";
+          const originalName = data.name || child.name || "";
 
-          const layer = data.layer || "skeleton";
+          if (layer !== "superficial muscles" && layer !== "deep muscles") {
+            child.visible = false;
+            return;
+          }
+
+          const vietnameseName = translateName(originalName);
 
           child.userData.originalName = originalName;
-          child.userData.vietnameseName = translateName(originalName);
+          child.userData.vietnameseName = vietnameseName;
           child.userData.layer = layer;
-          child.userData.group = data.group || originalName;
-          child.userData.side = data.side || "";
-          child.userData.tissue = data.tissue || "";
+          child.userData.region = getMuscleRegion(originalName);
+          child.userData.group = originalName
+            .replace(/^(left|right)s+/i, "")
+            .trim();
 
-          meshes.push(child);
+          muscleMeshes.push(child);
         });
 
         styleMeshes();
@@ -594,28 +744,20 @@
       },
       undefined,
       error => {
-        loading.textContent =
-          "Không tải được mô hình. Kiểm tra Internet rồi tải lại trang.";
+        loading.innerHTML =
+          "<h2>Không tải được mô hình</h2>" +
+          "<p>Kiểm tra Internet rồi tải lại trang.</p>";
         console.error(error);
       }
     );
 
     function styleMeshes() {
-      meshes.forEach(mesh => {
-        const material = new THREE.MeshStandardMaterial({
-          roughness: 0.65,
+      muscleMeshes.forEach(mesh => {
+        mesh.material = new THREE.MeshStandardMaterial({
+          color: 0xd4544f,
+          roughness: 0.68,
           metalness: 0.05
         });
-
-        if (mesh.userData.layer === "skeleton") {
-          material.color = new THREE.Color(0xf3ead6);
-          material.roughness = 0.85;
-        } else {
-          material.color = new THREE.Color(0xd4544f);
-          material.roughness = 0.7;
-        }
-
-        mesh.material = material;
       });
     }
 
@@ -637,49 +779,50 @@
       controls.update();
     }
 
-    function setLayerVisible(layer, visible) {
-      meshes.forEach(mesh => {
-        if (mesh.userData.layer === layer) {
-          mesh.visible = visible;
-        }
+    function setRegionVisible(region) {
+      muscleMeshes.forEach(mesh => {
+        mesh.visible = region === "all" || mesh.userData.region === region;
       });
     }
 
-    const boneToggle = document.getElementById("boneToggle");
-    const superficialToggle = document.getElementById("superficialToggle");
-    const deepToggle = document.getElementById("deepToggle");
-
-    boneToggle.addEventListener("click", () => {
-      boneToggle.classList.toggle("on");
-      setLayerVisible("skeleton", boneToggle.classList.contains("on"));
+    allFilter.addEventListener("click", () => {
+      setFilter(allFilter);
+      setRegionVisible("all");
     });
 
-    superficialToggle.addEventListener("click", () => {
-      superficialToggle.classList.toggle("on");
-      setLayerVisible(
-        "superficial muscles",
-        superficialToggle.classList.contains("on")
-      );
+    upperFilter.addEventListener("click", () => {
+      setFilter(upperFilter);
+      setRegionVisible("upper");
     });
 
-    deepToggle.addEventListener("click", () => {
-      deepToggle.classList.toggle("on");
-      setLayerVisible("deep muscles", deepToggle.classList.contains("on"));
+    lowerFilter.addEventListener("click", () => {
+      setFilter(lowerFilter);
+      setRegionVisible("lower");
     });
+
+    coreFilter.addEventListener("click", () => {
+      setFilter(coreFilter);
+      setRegionVisible("core");
+    });
+
+    function setFilter(activeButton) {
+      [allFilter, upperFilter, lowerFilter, coreFilter].forEach(button => {
+        button.classList.remove("active");
+      });
+
+      activeButton.classList.add("active");
+    }
 
     function updateResults(keyword) {
       const text = keyword.trim().toLowerCase();
       const searchKey = translateSearch(text);
 
-      const found = meshes
+      const found = muscleMeshes
         .filter(mesh => {
           const original = mesh.userData.originalName.toLowerCase();
           const vietnamese = mesh.userData.vietnameseName.toLowerCase();
 
-          return (
-            original.includes(searchKey) ||
-            vietnamese.includes(text)
-          );
+          return original.includes(searchKey) || vietnamese.includes(text);
         })
         .slice(0, 80);
 
@@ -687,14 +830,17 @@
 
       if (found.length === 0) {
         resultsBox.innerHTML =
-          `<div class="result">Không tìm thấy bộ phận nào.</div>`;
+          `<div class="result"><strong>Không tìm thấy cơ nào</strong><small>Thử “vai”, “ngực”, “lưng”, “mông” hoặc “đùi”.</small></div>`;
         return;
       }
 
       found.forEach(mesh => {
         const item = document.createElement("div");
         item.className = "result";
-        item.textContent = mesh.userData.vietnameseName;
+
+        item.innerHTML =
+          `<strong>${mesh.userData.vietnameseName}</strong>` +
+          `<small>(${mesh.userData.originalName})</small>`;
 
         item.addEventListener("click", () => {
           selectMesh(mesh);
@@ -709,16 +855,9 @@
     });
 
     function clearHighlight() {
-      meshes.forEach(mesh => {
-        if (!mesh.material) return;
-
-        if (mesh.userData.layer === "skeleton") {
-          mesh.material.color.set(0xf3ead6);
-          mesh.material.emissive.set(0x000000);
-        } else {
-          mesh.material.color.set(0xd4544f);
-          mesh.material.emissive.set(0x000000);
-        }
+      muscleMeshes.forEach(mesh => {
+        mesh.material.color.set(0xd4544f);
+        mesh.material.emissive.set(0x000000);
       });
 
       removeLabel();
@@ -761,32 +900,36 @@
       selectedMesh = mesh;
       createLabel(mesh);
 
-      const groupMeshes = meshes.filter(item => {
+      const related = muscleMeshes.filter(item => {
         return (
-          item.userData.group === mesh.userData.group &&
-          item !== mesh
+          item !== mesh &&
+          item.userData.group === mesh.userData.group
         );
       });
 
-      const groupNames = groupMeshes
+      const relatedNames = related
         .map(item => item.userData.vietnameseName)
         .slice(0, 12);
 
-      const layer = getVietnameseLayer(mesh.userData.layer);
+      const layerName =
+        mesh.userData.layer === "deep muscles" ? "Cơ sâu" : "Cơ nông";
 
       info.innerHTML =
-        `<strong>${mesh.userData.vietnameseName}</strong><br />` +
-        `Tên gốc: ${mesh.userData.originalName}<br />` +
-        `Nhóm: ${layer}<br />` +
-        `<span class="tag ${
-          mesh.userData.layer === "skeleton" ? "bone-tag" : "muscle-tag"
-        }">${layer}</span>` +
-        (groupNames.length > 0
+        `<h3>${mesh.userData.vietnameseName}</h3>` +
+        `<span class="latin">(${mesh.userData.originalName})</span>` +
+        `<div class="badges">` +
+        `<span class="badge">${layerName}</span>` +
+        `<span class="badge">${
+          mesh.userData.region === "upper" ? "Thân trên" :
+          mesh.userData.region === "lower" ? "Thân dưới" :
+          mesh.userData.region === "core" ? "Core / Bụng" : "Khác"
+        }</span>` +
+        `</div>` +
+        (relatedNames.length > 0
           ? `<div class="group-title">Các cơ cùng nhóm</div>
-             <div class="group-list">${groupNames.join(" • ")}</div>`
-          : "");
-
-      focusMesh(mesh);
+             <div class="group-list">${relatedNames.join(" • ")}</div>`
+          : `<div class="group-title">Ghi chú</div>
+             <div class="group-list">Đây là một cấu trúc cơ riêng biệt trong mô hình.</div>`);
     }
 
     function focusMesh(mesh) {
@@ -818,7 +961,7 @@
 
       raycaster.setFromCamera(pointer, camera);
 
-      const hits = raycaster.intersectObjects(meshes, false);
+      const hits = raycaster.intersectObjects(muscleMeshes, false);
 
       if (hits.length > 0) {
         selectMesh(hits[0].object);
@@ -845,4 +988,4 @@
     });
   </script>
 </body>
-</html>
+  </html>

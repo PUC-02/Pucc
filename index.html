@@ -169,7 +169,7 @@
       top: 86px;
       left: 18px;
       z-index: 15;
-      width: min(330px, calc(100% - 36px));
+      width: min(340px, calc(100% - 36px));
       max-height: calc(100vh - 190px);
       overflow-y: auto;
       padding: 18px;
@@ -229,11 +229,6 @@
       transform: translateY(-2px);
     }
 
-    .chip.active {
-      color: #0b0b0f;
-      border-color: transparent;
-    }
-
     .exercise-section {
       margin-top: 18px;
       border-top: 1px solid rgba(255,255,255,.1);
@@ -280,6 +275,7 @@
       place-items: center;
       border-radius: 12px;
       background: rgba(255,255,255,.07);
+      font-size: 20px;
     }
 
     .exercise strong {
@@ -319,7 +315,7 @@
       right: 18px;
       bottom: 18px;
       z-index: 15;
-      width: min(300px, calc(100% - 36px));
+      width: min(320px, calc(100% - 36px));
       padding: 16px;
       border-radius: 18px;
       background: rgba(7,8,12,.86);
@@ -341,7 +337,7 @@
 
     .animation-box {
       margin-top: 12px;
-      height: 150px;
+      height: 170px;
       display: grid;
       place-items: center;
       border-radius: 14px;
@@ -350,8 +346,12 @@
     }
 
     .stick {
-      width: 90px;
-      height: 110px;
+      width: 110px;
+      height: 140px;
+    }
+
+    .stick .head {
+      fill: #fbbf24;
     }
 
     .stick .body {
@@ -361,49 +361,218 @@
       fill: none;
     }
 
-    .anim-push .body {
-      animation: push 1.4s ease-in-out infinite;
+    .stick .arm-l,
+    .stick .arm-r,
+    .stick .leg-l,
+    .stick .leg-r,
+    .stick .torso {
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
-    .anim-pull .body {
-      animation: pull 1.4s ease-in-out infinite;
+    /* PUSH — Push-up, Bench Press, Overhead Press */
+    .anim-pushup .arm-l,
+    .anim-pushup .arm-r {
+      animation: arm-bend 1.4s ease-in-out infinite;
     }
 
-    .anim-squat .body {
-      animation: squat 1.6s ease-in-out infinite;
+    .anim-pushup .torso {
+      animation: body-updown 1.4s ease-in-out infinite;
     }
 
-    .anim-hinge .body {
-      animation: hinge 1.7s ease-in-out infinite;
+    .anim-bench .arm-l,
+    .anim-bench .arm-r {
+      animation: arm-bench 1.6s ease-in-out infinite;
     }
 
-    .anim-core .body {
-      animation: core 1.5s ease-in-out infinite;
+    .anim-ohp .arm-l,
+    .anim-ohp .arm-r {
+      animation: arm-overhead 1.6s ease-in-out infinite;
     }
 
-    @keyframes push {
+    /* PULL — Pull-up, Row, Lat Pulldown, Curl */
+    .anim-pullup .arm-l,
+    .anim-pullup .arm-r {
+      animation: arm-pullup 1.5s ease-in-out infinite;
+    }
+
+    .anim-pullup .torso {
+      animation: body-pullup 1.5s ease-in-out infinite;
+    }
+
+    .anim-row .arm-l,
+    .anim-row .arm-r {
+      animation: arm-row 1.5s ease-in-out infinite;
+    }
+
+    .anim-row .torso {
+      animation: torso-row 1.5s ease-in-out infinite;
+    }
+
+    .anim-curl .arm-l,
+    .anim-curl .arm-r {
+      animation: arm-curl 1.3s ease-in-out infinite;
+    }
+
+    .anim-triceps .arm-l,
+    .anim-triceps .arm-r {
+      animation: arm-triceps 1.4s ease-in-out infinite;
+    }
+
+    /* SQUAT / LEG */
+    .anim-squat .leg-l,
+    .anim-squat .leg-r {
+      animation: leg-squat 1.7s ease-in-out infinite;
+    }
+
+    .anim-squat .torso {
+      animation: body-squat 1.7s ease-in-out infinite;
+    }
+
+    .anim-lunge .leg-l {
+      animation: leg-lunge 1.8s ease-in-out infinite;
+    }
+
+    .anim-lunge .leg-r {
+      animation: leg-lunge-rev 1.8s ease-in-out infinite;
+    }
+
+    .anim-calf .leg-l,
+    .anim-calf .leg-r {
+      animation: leg-calf 1.4s ease-in-out infinite;
+    }
+
+    /* HINGE — Deadlift, RDL, Hip Thrust */
+    .anim-hinge .torso {
+      animation: torso-hinge 1.8s ease-in-out infinite;
+    }
+
+    .anim-hinge .arm-l,
+    .anim-hinge .arm-r {
+      animation: arm-hinge 1.8s ease-in-out infinite;
+    }
+
+    .anim-hipthrust .torso {
+      animation: torso-hipthrust 1.6s ease-in-out infinite;
+    }
+
+    /* CORE */
+    .anim-plank .torso {
+      animation: torso-plank 1.6s ease-in-out infinite;
+    }
+
+    .anim-crunch .torso {
+      animation: torso-crunch 1.5s ease-in-out infinite;
+    }
+
+    .anim-legraise .leg-l,
+    .anim-legraise .leg-r {
+      animation: leg-raise 1.6s ease-in-out infinite;
+    }
+
+    @keyframes arm-bend {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(40deg); }
+    }
+
+    @keyframes body-updown {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(10px); }
+      50% { transform: translateY(12px); }
     }
 
-    @keyframes pull {
-      0%, 100% { transform: translateY(8px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes squat {
-      0%, 100% { transform: translateY(0) scaleY(1); }
-      50% { transform: translateY(14px) scaleY(.86); }
-    }
-
-    @keyframes hinge {
+    @keyframes arm-bench {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(22deg); }
+      50% { transform: rotate(55deg); }
     }
 
-    @keyframes core {
+    @keyframes arm-overhead {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-18deg); }
+      50% { transform: rotate(-60deg); }
+    }
+
+    @keyframes arm-pullup {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-45deg); }
+    }
+
+    @keyframes body-pullup {
+      0%, 100% { transform: translateY(10px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes arm-row {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-50deg); }
+    }
+
+    @keyframes torso-row {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes arm-curl {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-70deg); }
+    }
+
+    @keyframes arm-triceps {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(45deg); }
+    }
+
+    @keyframes leg-squat {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(.7); }
+    }
+
+    @keyframes body-squat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(20px); }
+    }
+
+    @keyframes leg-lunge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(16px); }
+    }
+
+    @keyframes leg-lunge-rev {
+      0%, 100% { transform: translateY(16px); }
+      50% { transform: translateY(0); }
+    }
+
+    @keyframes leg-calf {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes torso-hinge {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(28deg); }
+    }
+
+    @keyframes arm-hinge {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(20deg); }
+    }
+
+    @keyframes torso-hipthrust {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    @keyframes torso-plank {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    @keyframes torso-crunch {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-24deg); }
+    }
+
+    @keyframes leg-raise {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-50deg); }
     }
 
     .hint {
@@ -516,6 +685,7 @@
 
       back: {
         name: "Cơ lưng",
+        englishName: "Back",
         color: 0x22c55e,
         css: "#22c55e",
         description:
@@ -531,19 +701,19 @@
               {
                 name: "Pull-up",
                 type: "calisthenics",
-                animation: "pull",
+                animation: "pullup",
                 desc: "Kéo người lên xà, vai hạ xuống, ngực hướng về xà."
               },
               {
                 name: "Lat Pulldown",
                 type: "gym",
-                animation: "pull",
+                animation: "pullup",
                 desc: "Kéo thanh xuống ngực, giữ lưng thẳng và siết cơ lưng."
               },
               {
                 name: "Barbell Row",
                 type: "gym",
-                animation: "pull",
+                animation: "row",
                 desc: "Gập người, kéo tạ về bụng, không vồng lưng."
               }
             ]
@@ -558,19 +728,19 @@
               {
                 name: "Face Pull",
                 type: "gym",
-                animation: "pull",
+                animation: "row",
                 desc: "Kéo dây về mặt, xoay vai ra ngoài, siết bả vai."
               },
               {
                 name: "Shrug",
                 type: "gym",
-                animation: "pull",
+                animation: "hinge",
                 desc: "Nâng vai lên cao, giữ cổ thẳng, không quay vai."
               },
               {
                 name: "Inverted Row",
                 type: "calisthenics",
-                animation: "pull",
+                animation: "row",
                 desc: "Nằm dưới xà, kéo ngực lên xà, giữ thân thẳng."
               }
             ]
@@ -607,6 +777,7 @@
 
       shoulders: {
         name: "Cơ vai",
+        englishName: "Shoulders",
         color: 0xf59e0b,
         css: "#f59e0b",
         description:
@@ -622,19 +793,19 @@
               {
                 name: "Overhead Press",
                 type: "gym",
-                animation: "push",
+                animation: "ohp",
                 desc: "Đẩy tạ từ vai lên trên đầu, giữ core chặt."
               },
               {
                 name: "Pike Push-up",
                 type: "calisthenics",
-                animation: "push",
+                animation: "pushup",
                 desc: "Hông nâng cao, hạ đầu về phía tay, đẩy người lên."
               },
               {
                 name: "Front Raise",
                 type: "gym",
-                animation: "push",
+                animation: "ohp",
                 desc: "Nâng tạ trước mặt đến ngang vai."
               }
             ]
@@ -649,19 +820,19 @@
               {
                 name: "Lateral Raise",
                 type: "gym",
-                animation: "push",
+                animation: "ohp",
                 desc: "Nâng tay sang hai bên đến ngang vai, khuỷu hơi cong."
               },
               {
                 name: "Cable Lateral Raise",
                 type: "gym",
-                animation: "push",
+                animation: "ohp",
                 desc: "Kéo tay sang bên, giữ vai không nhún."
               },
               {
                 name: "Wall Walk",
                 type: "calisthenics",
-                animation: "push",
+                animation: "pushup",
                 desc: "Đi tay trên tường, tăng sức bền và kiểm soát vai."
               }
             ]
@@ -676,19 +847,19 @@
               {
                 name: "Face Pull",
                 type: "gym",
-                animation: "pull",
+                animation: "row",
                 desc: "Kéo dây về mặt, khuỷu tay mở rộng, siết vai sau."
               },
               {
                 name: "Rear Delt Fly",
                 type: "gym",
-                animation: "pull",
+                animation: "row",
                 desc: "Gập người, mở tay sang hai bên, siết vai sau."
               },
               {
                 name: "Australian Pull-up",
                 type: "calisthenics",
-                animation: "pull",
+                animation: "row",
                 desc: "Kéo ngực lên xà thấp, giữ thân thẳng."
               }
             ]
@@ -698,6 +869,7 @@
 
       chest: {
         name: "Cơ ngực",
+        englishName: "Chest",
         color: 0xef4444,
         css: "#ef4444",
         description:
@@ -713,19 +885,19 @@
               {
                 name: "Push-up",
                 type: "calisthenics",
-                animation: "push",
+                animation: "pushup",
                 desc: "Hạ ngực gần sàn, giữ thân thẳng, đẩy người lên."
               },
               {
                 name: "Barbell Bench Press",
                 type: "gym",
-                animation: "push",
+                animation: "bench",
                 desc: "Hạ tạ xuống ngực, đẩy tạ lên, vai ổn định."
               },
               {
                 name: "Chest Fly",
                 type: "gym",
-                animation: "push",
+                animation: "bench",
                 desc: "Mở tay rồi ép tạ/dây về phía trước, cảm giác căng ngực."
               }
             ]
@@ -740,19 +912,19 @@
               {
                 name: "Incline Push-up",
                 type: "calisthenics",
-                animation: "push",
+                animation: "pushup",
                 desc: "Đặt tay cao hơn chân, tập trung phần ngực trên."
               },
               {
                 name: "Incline Dumbbell Press",
                 type: "gym",
-                animation: "push",
+                animation: "bench",
                 desc: "Ghế dốc 30–45 độ, đẩy tạ lên trên."
               },
               {
                 name: "Incline Cable Fly",
                 type: "gym",
-                animation: "push",
+                animation: "bench",
                 desc: "Kéo dây từ dưới lên, ép về phía trước."
               }
             ]
@@ -767,19 +939,19 @@
               {
                 name: "Dips",
                 type: "calisthenics",
-                animation: "push",
+                animation: "pushup",
                 desc: "Hạ người xuống rồi đẩy lên, nghiêng người nhẹ về trước."
               },
               {
                 name: "Decline Bench Press",
                 type: "gym",
-                animation: "push",
+                animation: "bench",
                 desc: "Ghế dốc xuống, đẩy tạ từ ngực dưới lên."
               },
               {
                 name: "Decline Push-up",
                 type: "calisthenics",
-                animation: "push",
+                animation: "pushup",
                 desc: "Chân đặt cao hơn tay, tăng tải cho ngực dưới."
               }
             ]
@@ -794,7 +966,7 @@
               {
                 name: "Deep Breathing",
                 type: "calisthenics",
-                animation: "core",
+                animation: "plank",
                 desc: "Hít sâu bằng bụng, thở ra chậm để kiểm soát lồng ngực."
               }
             ]
@@ -804,6 +976,7 @@
 
       arms: {
         name: "Cơ tay",
+        englishName: "Arms",
         color: 0xa78bfa,
         css: "#a78bfa",
         description:
@@ -819,19 +992,19 @@
               {
                 name: "Chin-up",
                 type: "calisthenics",
-                animation: "pull",
+                animation: "pullup",
                 desc: "Kéo người lên với lòng bàn tay hướng về mình."
               },
               {
                 name: "Barbell Curl",
                 type: "gym",
-                animation: "pull",
+                animation: "curl",
                 desc: "Gập khuỷu tay, nâng tạ lên, không vung người."
               },
               {
                 name: "Hammer Curl",
                 type: "gym",
-                animation: "pull",
+                animation: "curl",
                 desc: "Nắm tạ dọc, gập tay để tập brachialis và cẳng tay."
               }
             ]
@@ -846,19 +1019,19 @@
               {
                 name: "Dips",
                 type: "calisthenics",
-                animation: "push",
+                animation: "pushup",
                 desc: "Hạ người xuống rồi đẩy lên, khuỷu sát thân."
               },
               {
                 name: "Triceps Pushdown",
                 type: "gym",
-                animation: "push",
+                animation: "triceps",
                 desc: "Đẩy dây xuống, giữ khuỷu cố định."
               },
               {
                 name: "Skull Crusher",
                 type: "gym",
-                animation: "push",
+                animation: "triceps",
                 desc: "Hạ tạ về trán rồi duỗi khuỷu tay."
               }
             ]
@@ -873,19 +1046,19 @@
               {
                 name: "Dead Hang",
                 type: "calisthenics",
-                animation: "pull",
+                animation: "pullup",
                 desc: "Treo trên xà để tăng sức bám và sức bền cẳng tay."
               },
               {
                 name: "Wrist Curl",
                 type: "gym",
-                animation: "pull",
+                animation: "curl",
                 desc: "Gập cổ tay với tạ nhẹ, tập cơ trước cẳng tay."
               },
               {
                 name: "Farmer Carry",
                 type: "gym",
-                animation: "pull",
+                animation: "hinge",
                 desc: "Bê tạ nặng đi đều, giữ vai và core ổn định."
               }
             ]
@@ -895,6 +1068,7 @@
 
       core: {
         name: "Cơ bụng & Core",
+        englishName: "Abdominals & Core",
         color: 0x06b6d4,
         css: "#06b6d4",
         description:
@@ -910,19 +1084,19 @@
               {
                 name: "Hanging Knee Raise",
                 type: "calisthenics",
-                animation: "core",
+                animation: "legraise",
                 desc: "Treo xà, nâng đầu gối về ngực, không đung đưa."
               },
               {
                 name: "Cable Crunch",
                 type: "gym",
-                animation: "core",
+                animation: "crunch",
                 desc: "Quỳ xuống, gập cột sống để ép cơ bụng."
               },
               {
                 name: "Crunch",
                 type: "calisthenics",
-                animation: "core",
+                animation: "crunch",
                 desc: "Cuộn người lên, siết cơ bụng, không kéo cổ."
               }
             ]
@@ -937,19 +1111,19 @@
               {
                 name: "Side Plank",
                 type: "calisthenics",
-                animation: "core",
+                animation: "plank",
                 desc: "Nghiêng người, giữ hông cao, siết cơ hông và bụng bên."
               },
               {
                 name: "Cable Woodchop",
                 type: "gym",
-                animation: "core",
+                animation: "crunch",
                 desc: "Kéo dây chéo qua người, xoay hông và thân."
               },
               {
                 name: "Russian Twist",
                 type: "calisthenics",
-                animation: "core",
+                animation: "crunch",
                 desc: "Xoay thân người sang hai bên, giữ bụng siết."
               }
             ]
@@ -964,19 +1138,19 @@
               {
                 name: "Plank",
                 type: "calisthenics",
-                animation: "core",
+                animation: "plank",
                 desc: "Giữ thân thẳng, siết bụng và mông, không võng lưng."
               },
               {
                 name: "Dead Bug",
                 type: "calisthenics",
-                animation: "core",
+                animation: "legraise",
                 desc: "Nằm ngửa, duỗi tay chân đối diện, giữ lưng ép sàn."
               },
               {
                 name: "Ab Wheel Rollout",
                 type: "calisthenics",
-                animation: "core",
+                animation: "plank",
                 desc: "Đẩy bánh lăn ra trước, giữ lưng không võng."
               }
             ]
@@ -986,6 +1160,7 @@
 
       legs: {
         name: "Cơ chân & Mông",
+        englishName: "Legs & Glutes",
         color: 0xec4899,
         css: "#ec4899",
         description:
@@ -1055,19 +1230,19 @@
               {
                 name: "Glute Bridge",
                 type: "calisthenics",
-                animation: "hinge",
+                animation: "hipthrust",
                 desc: "Nằm ngửa, nâng hông lên, siết mông ở đỉnh."
               },
               {
                 name: "Hip Thrust",
                 type: "gym",
-                animation: "hinge",
+                animation: "hipthrust",
                 desc: "Đẩy hông lên cao, siết mông mạnh ở đỉnh chuyển động."
               },
               {
                 name: "Bulgarian Split Squat",
                 type: "gym",
-                animation: "squat",
+                animation: "lunge",
                 desc: "Một chân sau đặt lên ghế, hạ người xuống và đứng lên."
               }
             ]
@@ -1082,19 +1257,19 @@
               {
                 name: "Calf Raise",
                 type: "calisthenics",
-                animation: "squat",
+                animation: "calf",
                 desc: "Nâng gót chân cao nhất có thể, hạ từ từ."
               },
               {
                 name: "Standing Calf Raise",
                 type: "gym",
-                animation: "squat",
+                animation: "calf",
                 desc: "Đứng nâng gót, tập chủ yếu gastrocnemius."
               },
               {
                 name: "Seated Calf Raise",
                 type: "gym",
-                animation: "squat",
+                animation: "calf",
                 desc: "Ngồi nâng gót, tập chủ yếu soleus."
               }
             ]
@@ -1433,15 +1608,206 @@
       animationTitle.textContent = exercise.name;
       animationDesc.textContent = exercise.desc;
 
-      animationBox.innerHTML =
-        `<svg class="stick anim-${exercise.animation}" viewBox="0 0 100 120">
-          <circle cx="50" cy="22" r="11" fill="#fbbf24" />
-          <line class="body" x1="50" y1="33" x2="50" y2="72" />
-          <line class="body" x1="50" y1="45" x2="28" y2="62" />
-          <line class="body" x1="50" y1="45" x2="72" y2="62" />
-          <line class="body" x1="50" y1="72" x2="36" y2="102" />
-          <line class="body" x1="50" y1="72" x2="64" y2="102" />
-        </svg>`;
+      const type = exercise.animation;
+
+      let svg = "";
+
+      if (type === "pushup") {
+        svg = `
+          <svg class="stick anim-pushup" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "bench") {
+        svg = `
+          <svg class="stick anim-bench" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="60" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="60" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "ohp") {
+        svg = `
+          <svg class="stick anim-ohp" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="30" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="30" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "pullup") {
+        svg = `
+          <svg class="stick anim-pullup" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="32" y2="38" />
+            <line class="body arm-r" x1="60" y1="48" x2="88" y2="38" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "row") {
+        svg = `
+          <svg class="stick anim-row" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="60" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="60" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "curl") {
+        svg = `
+          <svg class="stick anim-curl" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="70" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="70" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "triceps") {
+        svg = `
+          <svg class="stick anim-triceps" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "squat") {
+        svg = `
+          <svg class="stick anim-squat" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="76" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="58" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="58" />
+            <line class="body leg-l" x1="60" y1="76" x2="42" y2="112" />
+            <line class="body leg-r" x1="60" y1="76" x2="78" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "lunge") {
+        svg = `
+          <svg class="stick anim-lunge" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="76" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="58" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="58" />
+            <line class="body leg-l" x1="60" y1="76" x2="42" y2="112" />
+            <line class="body leg-r" x1="60" y1="76" x2="78" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "calf") {
+        svg = `
+          <svg class="stick anim-calf" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "hinge") {
+        svg = `
+          <svg class="stick anim-hinge" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="76" />
+            <line class="body arm-l" x1="60" y1="48" x2="36" y2="66" />
+            <line class="body arm-r" x1="60" y1="48" x2="84" y2="66" />
+            <line class="body leg-l" x1="60" y1="76" x2="42" y2="112" />
+            <line class="body leg-r" x1="60" y1="76" x2="78" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "hipthrust") {
+        svg = `
+          <svg class="stick anim-hipthrust" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="76" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
+            <line class="body leg-l" x1="60" y1="76" x2="42" y2="112" />
+            <line class="body leg-r" x1="60" y1="76" x2="78" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "plank") {
+        svg = `
+          <svg class="stick anim-plank" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "crunch") {
+        svg = `
+          <svg class="stick anim-crunch" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="60" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="60" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      if (type === "legraise") {
+        svg = `
+          <svg class="stick anim-legraise" viewBox="0 0 120 130">
+            <circle class="head" cx="60" cy="26" r="11" />
+            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
+            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
+            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
+            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
+            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
+          </svg>
+        `;
+      }
+
+      animationBox.innerHTML = svg;
     }
 
     groupButtons.forEach(button => {
@@ -1498,4 +1864,4 @@
     });
   </script>
 </body>
-</html>
+  </html>

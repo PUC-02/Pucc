@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Human Anatomy 3D</title>
+  <title>Giải phẫu cơ thể người 3D</title>
 
   <style>
     * {
@@ -18,7 +18,7 @@
       color: #fff;
       background: #070b14;
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: 340px 1fr;
     }
 
     @media (max-width: 850px) {
@@ -126,7 +126,7 @@
     .results {
       display: grid;
       gap: 8px;
-      max-height: 250px;
+      max-height: 260px;
       overflow-y: auto;
     }
 
@@ -151,7 +151,26 @@
       border: 1px solid rgba(255,255,255,.12);
       font-size: 13px;
       line-height: 1.6;
-      min-height: 100px;
+      min-height: 110px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .bone-tag {
+      background: rgba(243,234,214,.18);
+      color: #f3ead6;
+    }
+
+    .muscle-tag {
+      background: rgba(212,84,79,.2);
+      color: #fca5a5;
     }
 
     #viewer {
@@ -184,7 +203,7 @@
       inset: 0;
       display: grid;
       place-items: center;
-      background: rgba(7,11,20,.95);
+      background: rgba(7,11,20,.96);
       font-size: 16px;
       z-index: 5;
       text-align: center;
@@ -195,26 +214,11 @@
 <body>
 
   <aside class="sidebar">
-    <h1>Human Anatomy 3D</h1>
+    <h1>Giải phẫu cơ thể người 3D</h1>
     <p class="sub">
-      Khám phá cơ thể người: bật/tắt da, cơ và xương. Chạm vào bộ phận để xem tên.
+      Khám phá hệ xương và hệ cơ của con người. Bật/tắt từng lớp, tìm kiếm
+      hoặc chạm vào bộ phận để xem tên tiếng Việt.
     </p>
-
-    <div class="layer">
-      <div>
-        <strong>Da / Cơ thể</strong>
-        <small>Lớp ngoài cùng</small>
-      </div>
-      <button class="switch on" id="bodyToggle"></button>
-    </div>
-
-    <div class="layer">
-      <div>
-        <strong>Hệ cơ</strong>
-        <small>Cơ ngực, bụng, lưng, đùi, tay</small>
-      </div>
-      <button class="switch on" id="muscleToggle"></button>
-    </div>
 
     <div class="layer">
       <div>
@@ -224,24 +228,40 @@
       <button class="switch on" id="boneToggle"></button>
     </div>
 
+    <div class="layer">
+      <div>
+        <strong>Cơ nông</strong>
+        <small>Cơ nằm gần bề mặt cơ thể</small>
+      </div>
+      <button class="switch on" id="superficialToggle"></button>
+    </div>
+
+    <div class="layer">
+      <div>
+        <strong>Cơ sâu</strong>
+        <small>Cơ nằm sâu, gần xương</small>
+      </div>
+      <button class="switch on" id="deepToggle"></button>
+    </div>
+
     <input
       class="search"
       id="search"
       type="text"
-      placeholder="Tìm cơ hoặc xương…"
+      placeholder="Tìm: cơ ngực, xương đùi, cột sống…"
     />
 
     <div class="results" id="results"></div>
 
     <div class="info" id="info">
-      Chạm vào một bộ phận trên mô hình để xem tên.
+      Chạm vào một bộ phận trên mô hình để xem tên tiếng Việt.
     </div>
   </aside>
 
   <main id="viewer">
     <div class="loading" id="loading">
       Đang tải mô hình giải phẫu 3D…<br />
-      File khoảng 14 MB, vui lòng đợi.
+      Dung lượng khoảng 5,7 MB, vui lòng đợi.
     </div>
     <div class="hint">1 ngón: xoay • 2 ngón: zoom</div>
   </main>
@@ -259,6 +279,7 @@
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
     const viewer = document.getElementById("viewer");
     const loading = document.getElementById("loading");
@@ -284,30 +305,110 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.enablePan = false;
-    controls.minDistance = 0.5;
+    controls.minDistance = 0.4;
     controls.maxDistance = 12;
     controls.touches = {
       ONE: THREE.TOUCH.ROTATE,
       TWO: THREE.TOUCH.DOLLY_PAN
     };
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(3, 5, 4);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.6);
+    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.5);
     rimLight.position.set(-4, 3, -3);
     scene.add(rimLight);
 
-    const loader = new GLTFLoader();
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
     const modelUrl =
-      "https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.glb";
+      "https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb";
 
     let anatomy = null;
     let meshes = [];
+
+    const vietnameseNames = {
+      "skull": "Hộp sọ",
+      "cranium": "Hộp sọ",
+      "mandible": "Xương hàm dưới",
+      "maxilla": "Xương hàm trên",
+      "vertebra": "Đốt sống",
+      "vertebrae": "Các đốt sống",
+      "spine": "Cột sống",
+      "rib": "Xương sườn",
+      "ribs": "Các xương sườn",
+      "sternum": "Xương ức",
+      "clavicle": "Xương đòn",
+      "scapula": "Xương bả vai",
+      "humerus": "Xương cánh tay",
+      "radius": "Xương quay",
+      "ulna": "Xương trụ",
+      "pelvis": "Khung chậu",
+      "femur": "Xương đùi",
+      "patella": "Xương bánh chè",
+      "tibia": "Xương ống chân",
+      "fibula": "Xương mác",
+      "foot": "Bàn chân",
+      "hand": "Bàn tay",
+
+      "pectoralis major": "Cơ ngực lớn",
+      "pectoralis minor": "Cơ ngực nhỏ",
+      "rectus abdominis": "Cơ bụng thẳng",
+      "external oblique": "Cơ bụng chéo ngoài",
+      "internal oblique": "Cơ bụng chéo trong",
+      "transversus abdominis": "Cơ bụng ngang",
+      "latissimus dorsi": "Cơ lưng rộng",
+      "trapezius": "Cơ thang",
+      "deltoid": "Cơ delta",
+      "biceps brachii": "Cơ nhị đầu cánh tay",
+      "triceps brachii": "Cơ tam đầu cánh tay",
+      "brachialis": "Cơ cánh tay",
+      "gluteus maximus": "Cơ mông lớn",
+      "gluteus medius": "Cơ mông giữa",
+      "quadriceps femoris": "Cơ tứ đầu đùi",
+      "hamstrings": "Cơ gân kheo",
+      "gastrocnemius": "Cơ bụng chân",
+      "soleus": "Cơ dép",
+      "tibialis anterior": "Cơ chày trước",
+      "sartorius": "Cơ may",
+      "adductor magnus": "Cơ khép lớn",
+      "erector spinae": "Cơ dựng sống",
+      "psoas major": "Cơ thắt lưng chậu lớn",
+      "iliacus": "Cơ chậu",
+      "diaphragm": "Cơ hoành"
+    };
+
+    function translateName(rawName) {
+      const name = String(rawName || "").trim();
+
+      const clean = name
+        .toLowerCase()
+        .replace(/[_-.]/g, " ")
+        .replace(/s+/g, " ")
+        .trim();
+
+      if (vietnameseNames[clean]) {
+        return vietnameseNames[clean];
+      }
+
+      for (const key in vietnameseNames) {
+        if (clean.includes(key)) {
+          return vietnameseNames[key];
+        }
+      }
+
+      return name;
+    }
+
+    function getVietnameseLayer(layer) {
+      if (layer === "skeleton") return "Hệ xương";
+      if (layer === "deep muscles") return "Cơ sâu";
+      if (layer === "superficial muscles") return "Cơ nông";
+      return "Bộ phận";
+    }
 
     loader.load(
       modelUrl,
@@ -318,44 +419,22 @@
         anatomy.traverse(child => {
           if (!child.isMesh) return;
 
-          const rawName = child.name || "Bộ phận";
-          const lower = rawName.toLowerCase();
+          const data = child.userData || {};
+          const originalName =
+            data.name || child.name || "Bộ phận chưa đặt tên";
 
-          let type = "body";
+          const layer = data.layer || "skeleton";
 
-          if (
-            lower.includes("muscle") ||
-            lower.includes("muscul") ||
-            lower.includes("m.") ||
-            lower.includes("m_")
-          ) {
-            type = "muscle";
-          }
-
-          if (
-            lower.includes("bone") ||
-            lower.includes("os") ||
-            lower.includes("skull") ||
-            lower.includes("vertebr") ||
-            lower.includes("rib") ||
-            lower.includes("femur") ||
-            lower.includes("tibia") ||
-            lower.includes("humerus") ||
-            lower.includes("pelvis") ||
-            lower.includes("scapula") ||
-            lower.includes("clavicle") ||
-            lower.includes("mandible")
-          ) {
-            type = "bone";
-          }
-
-          child.userData.name = rawName;
-          child.userData.type = type;
+          child.userData.originalName = originalName;
+          child.userData.vietnameseName = translateName(originalName);
+          child.userData.layer = layer;
+          child.userData.side = data.side || "";
+          child.userData.tissue = data.tissue || "";
 
           meshes.push(child);
         });
 
-        classifyColors();
+        styleMeshes();
         fitCamera();
 
         loading.style.display = "none";
@@ -369,22 +448,19 @@
       }
     );
 
-    function classifyColors() {
+    function styleMeshes() {
       meshes.forEach(mesh => {
         const material = new THREE.MeshStandardMaterial({
-          color: 0x8fb7ff,
-          roughness: 0.55,
+          roughness: 0.65,
           metalness: 0.05
         });
 
-        if (mesh.userData.type === "muscle") {
-          material.color = new THREE.Color(0xd4544f);
-          material.roughness = 0.75;
-        }
-
-        if (mesh.userData.type === "bone") {
+        if (mesh.userData.layer === "skeleton") {
           material.color = new THREE.Color(0xf3ead6);
           material.roughness = 0.85;
+        } else {
+          material.color = new THREE.Color(0xd4544f);
+          material.roughness = 0.7;
         }
 
         mesh.material = material;
@@ -402,46 +478,54 @@
       camera.position.set(
         center.x,
         center.y + size.y * 0.12,
-        center.z + distance * 1.15
+        center.z + distance * 1.2
       );
 
       controls.target.copy(center);
       controls.update();
     }
 
-    function setLayerVisible(type, visible) {
+    function setLayerVisible(layer, visible) {
       meshes.forEach(mesh => {
-        if (mesh.userData.type === type) {
+        if (mesh.userData.layer === layer) {
           mesh.visible = visible;
         }
       });
     }
 
-    const bodyToggle = document.getElementById("bodyToggle");
-    const muscleToggle = document.getElementById("muscleToggle");
     const boneToggle = document.getElementById("boneToggle");
-
-    bodyToggle.addEventListener("click", () => {
-      bodyToggle.classList.toggle("on");
-      setLayerVisible("body", bodyToggle.classList.contains("on"));
-    });
-
-    muscleToggle.addEventListener("click", () => {
-      muscleToggle.classList.toggle("on");
-      setLayerVisible("muscle", muscleToggle.classList.contains("on"));
-    });
+    const superficialToggle = document.getElementById("superficialToggle");
+    const deepToggle = document.getElementById("deepToggle");
 
     boneToggle.addEventListener("click", () => {
       boneToggle.classList.toggle("on");
-      setLayerVisible("bone", boneToggle.classList.contains("on"));
+      setLayerVisible("skeleton", boneToggle.classList.contains("on"));
+    });
+
+    superficialToggle.addEventListener("click", () => {
+      superficialToggle.classList.toggle("on");
+      setLayerVisible(
+        "superficial muscles",
+        superficialToggle.classList.contains("on")
+      );
+    });
+
+    deepToggle.addEventListener("click", () => {
+      deepToggle.classList.toggle("on");
+      setLayerVisible("deep muscles", deepToggle.classList.contains("on"));
     });
 
     function updateResults(keyword) {
       const text = keyword.trim().toLowerCase();
 
       const found = meshes
-        .filter(mesh => mesh.userData.name.toLowerCase().includes(text))
-        .slice(0, 60);
+        .filter(mesh => {
+          const original = mesh.userData.originalName.toLowerCase();
+          const vietnamese = mesh.userData.vietnameseName.toLowerCase();
+
+          return original.includes(text) || vietnamese.includes(text);
+        })
+        .slice(0, 80);
 
       resultsBox.innerHTML = "";
 
@@ -454,7 +538,7 @@
       found.forEach(mesh => {
         const item = document.createElement("div");
         item.className = "result";
-        item.textContent = mesh.userData.name;
+        item.textContent = mesh.userData.vietnameseName;
 
         item.addEventListener("click", () => {
           focusMesh(mesh);
@@ -485,15 +569,15 @@
       controls.target.copy(center);
       controls.update();
 
+      const layer = getVietnameseLayer(mesh.userData.layer);
+
       info.innerHTML =
-        `<strong>${mesh.userData.name}</strong><br />` +
-        `Nhóm: ${
-          mesh.userData.type === "muscle"
-            ? "Hệ cơ"
-            : mesh.userData.type === "bone"
-            ? "Hệ xương"
-            : "Da / Cơ thể"
-        }`;
+        `<strong>${mesh.userData.vietnameseName}</strong><br />` +
+        `Tên gốc: ${mesh.userData.originalName}<br />` +
+        `Nhóm: ${layer}<br />` +
+        `<span class="tag ${
+          mesh.userData.layer === "skeleton" ? "bone-tag" : "muscle-tag"
+        }">${layer}</span>`;
     }
 
     const raycaster = new THREE.Raycaster();

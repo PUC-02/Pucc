@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mô hình cơ thể người 3D</title>
+  <title>Human Anatomy 3D</title>
 
   <style>
     * {
@@ -16,9 +16,9 @@
     body {
       min-height: 100vh;
       color: #fff;
-      background: #0b1020;
+      background: #070b14;
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 330px 1fr;
     }
 
     @media (max-width: 850px) {
@@ -37,92 +37,122 @@
     }
 
     .sidebar {
-      padding: 24px;
-      background: rgba(255,255,255,.06);
+      padding: 22px;
+      background: rgba(255,255,255,.05);
       border-right: 1px solid rgba(255,255,255,.12);
       backdrop-filter: blur(16px);
+      overflow-y: auto;
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       margin-bottom: 8px;
     }
 
     .sub {
       color: rgba(255,255,255,.65);
-      margin-bottom: 24px;
+      font-size: 13px;
       line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .layer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      margin-bottom: 10px;
+    }
+
+    .layer strong {
       font-size: 14px;
     }
 
-    label {
+    .layer small {
       display: block;
-      margin-bottom: 8px;
-      color: rgba(255,255,255,.75);
-      font-size: 14px;
+      color: rgba(255,255,255,.55);
+      font-size: 11px;
+      margin-top: 3px;
     }
 
-    input {
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 27px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.15);
+      border: none;
+      cursor: pointer;
+      transition: .25s;
+      flex-shrink: 0;
+    }
+
+    .switch.on {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: white;
+      transition: .25s;
+    }
+
+    .switch.on::after {
+      transform: translateX(23px);
+    }
+
+    .search {
       width: 100%;
-      padding: 13px 15px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      margin: 16px 0 12px;
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,.2);
       background: rgba(255,255,255,.08);
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
       outline: none;
     }
 
-    input:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 4px rgba(96,165,250,.18);
-    }
-
-    button {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
-      color: white;
-      cursor: pointer;
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-      box-shadow: 0 12px 30px rgba(59,130,246,.3);
-      transition: .25s;
-    }
-
-    button:hover {
-      transform: translateY(-2px);
-    }
-
-    .stats {
-      margin-top: 20px;
+    .results {
       display: grid;
-      gap: 10px;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
     }
 
-    .stat {
-      display: flex;
-      justify-content: space-between;
-      padding: 13px 15px;
-      border-radius: 12px;
+    .result {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .result:hover {
+      background: rgba(96,165,250,.2);
+    }
+
+    .info {
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: 14px;
       background: rgba(255,255,255,.07);
       border: 1px solid rgba(255,255,255,.12);
-      font-size: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 100px;
     }
-
-    .tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .thin { background: rgba(96,165,250,.2); color: #93c5fd; }
-    .normal { background: rgba(34,197,94,.2); color: #86efac; }
-    .over { background: rgba(250,204,21,.2); color: #fde047; }
-    .obese { background: rgba(239,68,68,.2); color: #fca5a5; }
 
     #viewer {
       position: relative;
@@ -137,14 +167,14 @@
 
     .hint {
       position: absolute;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
-      background: rgba(0,0,0,.45);
+      background: rgba(0,0,0,.5);
       border: 1px solid rgba(255,255,255,.15);
-      font-size: 12px;
+      font-size: 11px;
       color: rgba(255,255,255,.8);
       white-space: nowrap;
     }
@@ -154,8 +184,8 @@
       inset: 0;
       display: grid;
       place-items: center;
-      background: rgba(11,16,32,.92);
-      font-size: 17px;
+      background: rgba(7,11,20,.95);
+      font-size: 16px;
       z-index: 5;
       text-align: center;
       padding: 20px;
@@ -165,32 +195,54 @@
 <body>
 
   <aside class="sidebar">
-    <h1>Mô hình cơ thể 3D</h1>
+    <h1>Human Anatomy 3D</h1>
     <p class="sub">
-      Nhập tỷ lệ mỡ, chiều cao và cân nặng để thay đổi hình thể người 3D.
+      Khám phá cơ thể người: bật/tắt da, cơ và xương. Chạm vào bộ phận để xem tên.
     </p>
 
-    <label for="fat">Tỷ lệ mỡ cơ thể (%)</label>
-    <input id="fat" type="number" min="3" max="60" step="0.1" value="20" />
+    <div class="layer">
+      <div>
+        <strong>Da / Cơ thể</strong>
+        <small>Lớp ngoài cùng</small>
+      </div>
+      <button class="switch on" id="bodyToggle"></button>
+    </div>
 
-    <label for="height">Chiều cao (cm)</label>
-    <input id="height" type="number" min="120" max="220" value="170" />
+    <div class="layer">
+      <div>
+        <strong>Hệ cơ</strong>
+        <small>Cơ ngực, bụng, lưng, đùi, tay</small>
+      </div>
+      <button class="switch on" id="muscleToggle"></button>
+    </div>
 
-    <label for="weight">Khối lượng (kg)</label>
-    <input id="weight" type="number" min="30" max="200" value="65" />
+    <div class="layer">
+      <div>
+        <strong>Hệ xương</strong>
+        <small>Sọ, cột sống, sườn, chậu, chi</small>
+      </div>
+      <button class="switch on" id="boneToggle"></button>
+    </div>
 
-    <button id="apply">Cập nhật cơ thể</button>
+    <input
+      class="search"
+      id="search"
+      type="text"
+      placeholder="Tìm cơ hoặc xương…"
+    />
 
-    <div class="stats">
-      <div class="stat"><span>BMI</span><span id="bmi">—</span></div>
-      <div class="stat"><span>Đánh giá</span><span id="status">—</span></div>
-      <div class="stat"><span>Khối nạc</span><span id="lean">—</span></div>
-      <div class="stat"><span>Khối mỡ</span><span id="fatMass">—</span></div>
+    <div class="results" id="results"></div>
+
+    <div class="info" id="info">
+      Chạm vào một bộ phận trên mô hình để xem tên.
     </div>
   </aside>
 
   <main id="viewer">
-    <div class="loading" id="loading">Đang tải mô hình người 3D…</div>
+    <div class="loading" id="loading">
+      Đang tải mô hình giải phẫu 3D…<br />
+      File khoảng 14 MB, vui lòng đợi.
+    </div>
     <div class="hint">1 ngón: xoay • 2 ngón: zoom</div>
   </main>
 
@@ -210,17 +262,19 @@
 
     const viewer = document.getElementById("viewer");
     const loading = document.getElementById("loading");
+    const info = document.getElementById("info");
+    const searchInput = document.getElementById("search");
+    const resultsBox = document.getElementById("results");
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1020);
+    scene.background = new THREE.Color(0x070b14);
 
     const camera = new THREE.PerspectiveCamera(
       45,
       viewer.clientWidth / viewer.clientHeight,
-      0.1,
+      0.01,
       100
     );
-    camera.position.set(0, 1.4, 3.2);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(viewer.clientWidth, viewer.clientHeight);
@@ -230,238 +284,238 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.enablePan = false;
-    controls.minDistance = 1.5;
-    controls.maxDistance = 8;
-    controls.target.set(0, 1, 0);
+    controls.minDistance = 0.5;
+    controls.maxDistance = 12;
     controls.touches = {
       ONE: THREE.TOUCH.ROTATE,
       TWO: THREE.TOUCH.DOLLY_PAN
     };
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(3, 5, 4);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.5);
+    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.6);
     rimLight.position.set(-4, 3, -3);
     scene.add(rimLight);
-
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(3, 64),
-      new THREE.MeshStandardMaterial({
-        color: 0x111827,
-        roughness: 0.7,
-        metalness: 0.1
-      })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    scene.add(floor);
 
     const loader = new GLTFLoader();
 
     const modelUrl =
-      "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb";
+      "https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.glb";
 
-    let human = null;
-    let mixer = null;
-    let bones = {};
+    let anatomy = null;
+    let meshes = [];
 
     loader.load(
       modelUrl,
       gltf => {
-        human = gltf.scene;
-        scene.add(human);
+        anatomy = gltf.scene;
+        scene.add(anatomy);
 
-        findBones(human);
+        anatomy.traverse(child => {
+          if (!child.isMesh) return;
 
-        if (gltf.animations.length > 0) {
-          mixer = new THREE.AnimationMixer(human);
-          mixer.clipAction(gltf.animations[0]).play();
-        }
+          const rawName = child.name || "Bộ phận";
+          const lower = rawName.toLowerCase();
+
+          let type = "body";
+
+          if (
+            lower.includes("muscle") ||
+            lower.includes("muscul") ||
+            lower.includes("m.") ||
+            lower.includes("m_")
+          ) {
+            type = "muscle";
+          }
+
+          if (
+            lower.includes("bone") ||
+            lower.includes("os") ||
+            lower.includes("skull") ||
+            lower.includes("vertebr") ||
+            lower.includes("rib") ||
+            lower.includes("femur") ||
+            lower.includes("tibia") ||
+            lower.includes("humerus") ||
+            lower.includes("pelvis") ||
+            lower.includes("scapula") ||
+            lower.includes("clavicle") ||
+            lower.includes("mandible")
+          ) {
+            type = "bone";
+          }
+
+          child.userData.name = rawName;
+          child.userData.type = type;
+
+          meshes.push(child);
+        });
+
+        classifyColors();
+        fitCamera();
 
         loading.style.display = "none";
-        updateModel();
+        updateResults("");
       },
       undefined,
       error => {
-        loading.textContent = "Không tải được mô hình 3D. Kiểm tra Internet.";
+        loading.textContent =
+          "Không tải được mô hình. Kiểm tra Internet rồi tải lại trang.";
         console.error(error);
       }
     );
 
-    function findBones(root) {
-      bones = {};
+    function classifyColors() {
+      meshes.forEach(mesh => {
+        const material = new THREE.MeshStandardMaterial({
+          color: 0x8fb7ff,
+          roughness: 0.55,
+          metalness: 0.05
+        });
 
-      root.traverse(child => {
-        if (!child.isBone) return;
+        if (mesh.userData.type === "muscle") {
+          material.color = new THREE.Color(0xd4544f);
+          material.roughness = 0.75;
+        }
 
-        const name = child.name.toLowerCase();
+        if (mesh.userData.type === "bone") {
+          material.color = new THREE.Color(0xf3ead6);
+          material.roughness = 0.85;
+        }
 
-        if (name.includes("hips")) bones.hips = child;
-        if (name.includes("spine")) bones.spine = child;
-        if (name.includes("chest")) bones.chest = child;
-        if (name.includes("head")) bones.head = child;
-
-        if (name.includes("leftupleg") || name.includes("thigh_l"))
-          bones.leftThigh = child;
-
-        if (name.includes("rightupleg") || name.includes("thigh_r"))
-          bones.rightThigh = child;
-
-        if (name.includes("leftleg") || name.includes("calf_l"))
-          bones.leftCalf = child;
-
-        if (name.includes("rightleg") || name.includes("calf_r"))
-          bones.rightCalf = child;
-
-        if (name.includes("leftarm") || name.includes("upperarm_l"))
-          bones.leftArm = child;
-
-        if (name.includes("rightarm") || name.includes("upperarm_r"))
-          bones.rightArm = child;
+        mesh.material = material;
       });
-
-      console.log("Các xương tìm được:", Object.keys(bones));
     }
 
-    const fatInput = document.getElementById("fat");
-    const heightInput = document.getElementById("height");
-    const weightInput = document.getElementById("weight");
+    function fitCamera() {
+      const box = new THREE.Box3().setFromObject(anatomy);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
 
-    document.getElementById("apply").addEventListener("click", () => {
-      updateStats();
-      updateModel();
-    });
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const distance = maxDim / (2 * Math.tan((camera.fov * Math.PI) / 360));
 
-    function getValues() {
-      return {
-        fat: parseFloat(fatInput.value) || 0,
-        heightCm: parseFloat(heightInput.value) || 0,
-        weight: parseFloat(weightInput.value) || 0
-      };
+      camera.position.set(
+        center.x,
+        center.y + size.y * 0.12,
+        center.z + distance * 1.15
+      );
+
+      controls.target.copy(center);
+      controls.update();
     }
 
-    function updateStats() {
-      const { fat, heightCm, weight } = getValues();
-      if (heightCm <= 0 || weight <= 0) return;
-
-      const heightM = heightCm / 100;
-      const bmi = weight / (heightM * heightM);
-      const fatMass = weight * fat / 100;
-      const leanMass = weight - fatMass;
-
-      let status = "Bình thường";
-      let className = "normal";
-
-      if (bmi < 18.5) {
-        status = "Thiếu cân";
-        className = "thin";
-      } else if (bmi >= 25 && bmi < 30) {
-        status = "Thừa cân";
-        className = "over";
-      } else if (bmi >= 30) {
-        status = "Béo phì";
-        className = "obese";
-      }
-
-      document.getElementById("bmi").textContent = bmi.toFixed(1);
-      document.getElementById("status").innerHTML =
-        `<span class="tag ${className}">${status}</span>`;
-      document.getElementById("lean").textContent = leanMass.toFixed(1) + " kg";
-      document.getElementById("fatMass").textContent = fatMass.toFixed(1) + " kg";
-    }
-
-    function updateModel() {
-      if (!human) return;
-
-      const { fat, heightCm, weight } = getValues();
-      if (heightCm <= 0 || weight <= 0) return;
-
-      const heightM = heightCm / 100;
-      const bmi = weight / (heightM * heightM);
-
-      // Chiều cao
-      const heightScale = heightCm / 170;
-
-      // Mức độ đầy đặn tổng thể
-      const bodyScale = Math.max(0.72, Math.min(1.55, bmi / 22));
-
-      // Mức mỡ: 0 = gắn cơ, 1 = nhiều mỡ
-      const fatLevel = Math.max(0, Math.min(1, (fat - 10) / 35));
-
-      // Scale toàn thân ban đầu
-      human.scale.set(bodyScale, heightScale, bodyScale);
-
-      // Nếu tìm được xương, chỉnh từng vùng cơ thể
-      if (bones.hips) {
-        const hipScale = 0.85 + fatLevel * 0.45;
-        bones.hips.scale.set(hipScale, 1, hipScale);
-      }
-
-      if (bones.spine) {
-        const bellyScale = 0.9 + fatLevel * 0.4;
-        bones.spine.scale.set(bellyScale, 1, bellyScale);
-      }
-
-      if (bones.chest) {
-        const chestScale = 0.92 + fatLevel * 0.25;
-        bones.chest.scale.set(chestScale, 1, chestScale);
-      }
-
-      if (bones.leftThigh) {
-        const legScale = 0.88 + fatLevel * 0.35;
-        bones.leftThigh.scale.set(legScale, 1, legScale);
-      }
-
-      if (bones.rightThigh) {
-        const legScale = 0.88 + fatLevel * 0.35;
-        bones.rightThigh.scale.set(legScale, 1, legScale);
-      }
-
-      if (bones.leftCalf) {
-        const calfScale = 0.9 + fatLevel * 0.25;
-        bones.leftCalf.scale.set(calfScale, 1, calfScale);
-      }
-
-      if (bones.rightCalf) {
-        const calfScale = 0.9 + fatLevel * 0.25;
-        bones.rightCalf.scale.set(calfScale, 1, calfScale);
-      }
-
-      if (bones.leftArm) {
-        const armScale = 0.9 + fatLevel * 0.25;
-        bones.leftArm.scale.set(armScale, 1, armScale);
-      }
-
-      if (bones.rightArm) {
-        const armScale = 0.9 + fatLevel * 0.25;
-        bones.rightArm.scale.set(armScale, 1, armScale);
-      }
-
-      // Màu theo % mỡ
-      let color = 0x60a5fa;
-
-      if (fat < 15) color = 0x22d3ee;
-      else if (fat > 30) color = 0xf472b6;
-
-      human.traverse(child => {
-        if (child.isMesh && child.material) {
-          child.material = child.material.clone();
-          child.material.color = new THREE.Color(color);
+    function setLayerVisible(type, visible) {
+      meshes.forEach(mesh => {
+        if (mesh.userData.type === type) {
+          mesh.visible = visible;
         }
       });
     }
 
-    const clock = new THREE.Clock();
+    const bodyToggle = document.getElementById("bodyToggle");
+    const muscleToggle = document.getElementById("muscleToggle");
+    const boneToggle = document.getElementById("boneToggle");
+
+    bodyToggle.addEventListener("click", () => {
+      bodyToggle.classList.toggle("on");
+      setLayerVisible("body", bodyToggle.classList.contains("on"));
+    });
+
+    muscleToggle.addEventListener("click", () => {
+      muscleToggle.classList.toggle("on");
+      setLayerVisible("muscle", muscleToggle.classList.contains("on"));
+    });
+
+    boneToggle.addEventListener("click", () => {
+      boneToggle.classList.toggle("on");
+      setLayerVisible("bone", boneToggle.classList.contains("on"));
+    });
+
+    function updateResults(keyword) {
+      const text = keyword.trim().toLowerCase();
+
+      const found = meshes
+        .filter(mesh => mesh.userData.name.toLowerCase().includes(text))
+        .slice(0, 60);
+
+      resultsBox.innerHTML = "";
+
+      if (found.length === 0) {
+        resultsBox.innerHTML =
+          `<div class="result">Không tìm thấy bộ phận nào.</div>`;
+        return;
+      }
+
+      found.forEach(mesh => {
+        const item = document.createElement("div");
+        item.className = "result";
+        item.textContent = mesh.userData.name;
+
+        item.addEventListener("click", () => {
+          focusMesh(mesh);
+        });
+
+        resultsBox.appendChild(item);
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      updateResults(searchInput.value);
+    });
+
+    function focusMesh(mesh) {
+      const box = new THREE.Box3().setFromObject(mesh);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+
+      const maxDim = Math.max(size.x, size.y, size.z, 0.08);
+      const distance = maxDim / (2 * Math.tan((camera.fov * Math.PI) / 360));
+
+      camera.position.set(
+        center.x,
+        center.y + size.y * 0.1,
+        center.z + distance * 2.2
+      );
+
+      controls.target.copy(center);
+      controls.update();
+
+      info.innerHTML =
+        `<strong>${mesh.userData.name}</strong><br />` +
+        `Nhóm: ${
+          mesh.userData.type === "muscle"
+            ? "Hệ cơ"
+            : mesh.userData.type === "bone"
+            ? "Hệ xương"
+            : "Da / Cơ thể"
+        }`;
+    }
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    renderer.domElement.addEventListener("pointerup", event => {
+      const rect = renderer.domElement.getBoundingClientRect();
+
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+
+      const hits = raycaster.intersectObjects(meshes, false);
+
+      if (hits.length > 0) {
+        focusMesh(hits[0].object);
+      }
+    });
 
     function animate() {
       requestAnimationFrame(animate);
-
-      const delta = clock.getDelta();
-      if (mixer) mixer.update(delta);
-
       controls.update();
       renderer.render(scene, camera);
     }
@@ -473,8 +527,6 @@
       camera.updateProjectionMatrix();
       renderer.setSize(viewer.clientWidth, viewer.clientHeight);
     });
-
-    updateStats();
   </script>
 </body>
 </html>

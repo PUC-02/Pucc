@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym Anatomy 3D — Học cơ & bài tập</title>
+  <title>Gym Anatomy 3D — Học nhóm cơ</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -184,6 +184,13 @@
       display: block;
     }
 
+    .note-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     .note h2 {
       font-family: "Anton", sans-serif;
       font-size: 1.25rem;
@@ -197,6 +204,25 @@
       color: rgba(255,255,255,.6);
       font-size: 12px;
       font-style: italic;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .close-btn:hover {
+      background: rgba(239,68,68,.25);
+      border-color: rgba(239,68,68,.5);
     }
 
     .note p {
@@ -227,352 +253,6 @@
 
     .chip:hover {
       transform: translateY(-2px);
-    }
-
-    .exercise-section {
-      margin-top: 18px;
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding-top: 14px;
-    }
-
-    .exercise-title {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.55);
-      margin-bottom: 10px;
-    }
-
-    .exercise {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.08);
-      margin-bottom: 8px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .exercise:hover {
-      border-color: rgba(255,255,255,.25);
-      transform: translateX(3px);
-    }
-
-    .exercise.selected {
-      border-color: #f59e0b;
-      background: rgba(245,158,11,.12);
-    }
-
-    .exercise-icon {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: rgba(255,255,255,.07);
-      font-size: 20px;
-    }
-
-    .exercise strong {
-      display: block;
-      font-size: 13px;
-    }
-
-    .exercise small {
-      display: block;
-      margin-top: 3px;
-      color: rgba(255,255,255,.55);
-      font-size: 11px;
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .tag.calisthenics {
-      background: rgba(34,197,94,.16);
-      color: #4ade80;
-    }
-
-    .tag.gym {
-      background: rgba(59,130,246,.16);
-      color: #60a5fa;
-    }
-
-    .animation-panel {
-      position: absolute;
-      right: 18px;
-      bottom: 18px;
-      z-index: 15;
-      width: min(320px, calc(100% - 36px));
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(7,8,12,.86);
-      border: 1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(18px);
-      display: none;
-    }
-
-    .animation-panel.show {
-      display: block;
-    }
-
-    .animation-panel h3 {
-      font-family: "Anton", sans-serif;
-      font-size: 1rem;
-      text-transform: uppercase;
-      color: #fbbf24;
-    }
-
-    .animation-box {
-      margin-top: 12px;
-      height: 170px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.08);
-    }
-
-    .stick {
-      width: 110px;
-      height: 140px;
-    }
-
-    .stick .head {
-      fill: #fbbf24;
-    }
-
-    .stick .body {
-      stroke: #fbbf24;
-      stroke-width: 7;
-      stroke-linecap: round;
-      fill: none;
-    }
-
-    .stick .arm-l,
-    .stick .arm-r,
-    .stick .leg-l,
-    .stick .leg-r,
-    .stick .torso {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    /* PUSH — Push-up, Bench Press, Overhead Press */
-    .anim-pushup .arm-l,
-    .anim-pushup .arm-r {
-      animation: arm-bend 1.4s ease-in-out infinite;
-    }
-
-    .anim-pushup .torso {
-      animation: body-updown 1.4s ease-in-out infinite;
-    }
-
-    .anim-bench .arm-l,
-    .anim-bench .arm-r {
-      animation: arm-bench 1.6s ease-in-out infinite;
-    }
-
-    .anim-ohp .arm-l,
-    .anim-ohp .arm-r {
-      animation: arm-overhead 1.6s ease-in-out infinite;
-    }
-
-    /* PULL — Pull-up, Row, Lat Pulldown, Curl */
-    .anim-pullup .arm-l,
-    .anim-pullup .arm-r {
-      animation: arm-pullup 1.5s ease-in-out infinite;
-    }
-
-    .anim-pullup .torso {
-      animation: body-pullup 1.5s ease-in-out infinite;
-    }
-
-    .anim-row .arm-l,
-    .anim-row .arm-r {
-      animation: arm-row 1.5s ease-in-out infinite;
-    }
-
-    .anim-row .torso {
-      animation: torso-row 1.5s ease-in-out infinite;
-    }
-
-    .anim-curl .arm-l,
-    .anim-curl .arm-r {
-      animation: arm-curl 1.3s ease-in-out infinite;
-    }
-
-    .anim-triceps .arm-l,
-    .anim-triceps .arm-r {
-      animation: arm-triceps 1.4s ease-in-out infinite;
-    }
-
-    /* SQUAT / LEG */
-    .anim-squat .leg-l,
-    .anim-squat .leg-r {
-      animation: leg-squat 1.7s ease-in-out infinite;
-    }
-
-    .anim-squat .torso {
-      animation: body-squat 1.7s ease-in-out infinite;
-    }
-
-    .anim-lunge .leg-l {
-      animation: leg-lunge 1.8s ease-in-out infinite;
-    }
-
-    .anim-lunge .leg-r {
-      animation: leg-lunge-rev 1.8s ease-in-out infinite;
-    }
-
-    .anim-calf .leg-l,
-    .anim-calf .leg-r {
-      animation: leg-calf 1.4s ease-in-out infinite;
-    }
-
-    /* HINGE — Deadlift, RDL, Hip Thrust */
-    .anim-hinge .torso {
-      animation: torso-hinge 1.8s ease-in-out infinite;
-    }
-
-    .anim-hinge .arm-l,
-    .anim-hinge .arm-r {
-      animation: arm-hinge 1.8s ease-in-out infinite;
-    }
-
-    .anim-hipthrust .torso {
-      animation: torso-hipthrust 1.6s ease-in-out infinite;
-    }
-
-    /* CORE */
-    .anim-plank .torso {
-      animation: torso-plank 1.6s ease-in-out infinite;
-    }
-
-    .anim-crunch .torso {
-      animation: torso-crunch 1.5s ease-in-out infinite;
-    }
-
-    .anim-legraise .leg-l,
-    .anim-legraise .leg-r {
-      animation: leg-raise 1.6s ease-in-out infinite;
-    }
-
-    @keyframes arm-bend {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(40deg); }
-    }
-
-    @keyframes body-updown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(12px); }
-    }
-
-    @keyframes arm-bench {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(55deg); }
-    }
-
-    @keyframes arm-overhead {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-60deg); }
-    }
-
-    @keyframes arm-pullup {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-45deg); }
-    }
-
-    @keyframes body-pullup {
-      0%, 100% { transform: translateY(10px); }
-      50% { transform: translateY(-8px); }
-    }
-
-    @keyframes arm-row {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-50deg); }
-    }
-
-    @keyframes torso-row {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(12deg); }
-    }
-
-    @keyframes arm-curl {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-70deg); }
-    }
-
-    @keyframes arm-triceps {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(45deg); }
-    }
-
-    @keyframes leg-squat {
-      0%, 100% { transform: scaleY(1); }
-      50% { transform: scaleY(.7); }
-    }
-
-    @keyframes body-squat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(20px); }
-    }
-
-    @keyframes leg-lunge {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(16px); }
-    }
-
-    @keyframes leg-lunge-rev {
-      0%, 100% { transform: translateY(16px); }
-      50% { transform: translateY(0); }
-    }
-
-    @keyframes leg-calf {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @keyframes torso-hinge {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(28deg); }
-    }
-
-    @keyframes arm-hinge {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(20deg); }
-    }
-
-    @keyframes torso-hipthrust {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-16px); }
-    }
-
-    @keyframes torso-plank {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    @keyframes torso-crunch {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-24deg); }
-    }
-
-    @keyframes leg-raise {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-50deg); }
     }
 
     .hint {
@@ -613,7 +293,7 @@
       <div class="logo-icon">💪</div>
       <div>
         <h1>Gym Anatomy</h1>
-        <small>Học cơ • Chọn bài tập</small>
+        <small>Học nhóm cơ</small>
       </div>
     </div>
 
@@ -634,15 +314,16 @@
       </div>
     </div>
 
-    <div class="note" id="note"></div>
-
-    <div class="animation-panel" id="animationPanel">
-      <h3 id="animationTitle">Animation bài tập</h3>
-      <div class="animation-box" id="animationBox"></div>
-      <p
-        id="animationDesc"
-        style="margin-top: 10px; font-size: 12px; color: rgba(255,255,255,.65); line-height: 1.6;"
-      ></p>
+    <div class="note" id="note">
+      <div class="note-head">
+        <div>
+          <h2 id="noteTitle">Tất cả cơ</h2>
+          <span class="latin" id="noteLatin">All muscle groups</span>
+        </div>
+        <button class="close-btn" id="closeNote">✕</button>
+      </div>
+      <p id="noteText"></p>
+      <div class="chips" id="noteChips"></div>
     </div>
 
     <div class="hint">1 ngón: xoay • 2 ngón: zoom</div>
@@ -666,16 +347,18 @@
     const viewer = document.getElementById("viewer");
     const loading = document.getElementById("loading");
     const note = document.getElementById("note");
-    const animationPanel = document.getElementById("animationPanel");
-    const animationTitle = document.getElementById("animationTitle");
-    const animationBox = document.getElementById("animationBox");
-    const animationDesc = document.getElementById("animationDesc");
+    const noteTitle = document.getElementById("noteTitle");
+    const noteLatin = document.getElementById("noteLatin");
+    const noteText = document.getElementById("noteText");
+    const noteChips = document.getElementById("noteChips");
+    const closeNote = document.getElementById("closeNote");
 
     const groupButtons = document.querySelectorAll(".nav-btn");
 
     const groups = {
       all: {
         name: "Tất cả cơ",
+        english: "All muscle groups",
         color: 0x38bdf8,
         css: "#38bdf8",
         description:
@@ -685,99 +368,33 @@
 
       back: {
         name: "Cơ lưng",
-        englishName: "Back",
+        english: "Back",
         color: 0x22c55e,
         css: "#22c55e",
         description:
-          "Cơ lưng giúp kéo, giữ tư thế và tạo độ dày lưng. Ưu tiên các bài kéo ngang và kéo dọc.",
+          "Cơ lưng giúp kéo, giữ tư thế và tạo độ dày lưng. Bao gồm cơ lưng rộng, cơ thang, cơ dựng sống và rhomboid.",
         subgroups: [
           {
             name: "Cơ lưng rộng",
             english: "Latissimus dorsi",
-            keywords: ["latissimus dorsi", "lattisimus dorsi", "teres major"],
-            note:
-              "Cơ lưng rộng là cơ chính khi kéo xà và kéo ngang. Ưu tiên Pull-up, Lat Pulldown, Barbell Row.",
-            exercises: [
-              {
-                name: "Pull-up",
-                type: "calisthenics",
-                animation: "pullup",
-                desc: "Kéo người lên xà, vai hạ xuống, ngực hướng về xà."
-              },
-              {
-                name: "Lat Pulldown",
-                type: "gym",
-                animation: "pullup",
-                desc: "Kéo thanh xuống ngực, giữ lưng thẳng và siết cơ lưng."
-              },
-              {
-                name: "Barbell Row",
-                type: "gym",
-                animation: "row",
-                desc: "Gập người, kéo tạ về bụng, không vồng lưng."
-              }
-            ]
+            keywords: ["latissimus dorsi", "lattisimus dorsi", "teres major"]
           },
           {
             name: "Cơ thang & Rhomboid",
             english: "Trapezius & Rhomboids",
-            keywords: ["trapezius", "rhomboid"],
-            note:
-              "Cơ thang và rhomboid kéo bả vai về sau, giúp tư thế lưng thẳng và ổn định vai.",
-            exercises: [
-              {
-                name: "Face Pull",
-                type: "gym",
-                animation: "row",
-                desc: "Kéo dây về mặt, xoay vai ra ngoài, siết bả vai."
-              },
-              {
-                name: "Shrug",
-                type: "gym",
-                animation: "hinge",
-                desc: "Nâng vai lên cao, giữ cổ thẳng, không quay vai."
-              },
-              {
-                name: "Inverted Row",
-                type: "calisthenics",
-                animation: "row",
-                desc: "Nằm dưới xà, kéo ngực lên xà, giữ thân thẳng."
-              }
-            ]
+            keywords: ["trapezius", "rhomboid"]
           },
           {
             name: "Cơ dựng sống",
             english: "Erector spinae",
-            keywords: ["erector spinae", "spinalis", "longissimus", "iliocostalis"],
-            note:
-              "Cơ dựng sống giữ cột sống thẳng. Rất quan trọng cho Deadlift, Squat và Row.",
-            exercises: [
-              {
-                name: "Deadlift",
-                type: "gym",
-                animation: "hinge",
-                desc: "Gập hông, giữ lưng trung tính, đẩy sàn và đứng thẳng."
-              },
-              {
-                name: "Back Extension",
-                type: "gym",
-                animation: "hinge",
-                desc: "Gập người xuống rồi nâng thân bằng cơ lưng dưới."
-              },
-              {
-                name: "Superman",
-                type: "calisthenics",
-                animation: "hinge",
-                desc: "Nằm sấp, nâng tay và chân, siết lưng dưới."
-              }
-            ]
+            keywords: ["erector spinae", "spinalis", "longissimus", "iliocostalis"]
           }
         ]
       },
 
       shoulders: {
         name: "Cơ vai",
-        englishName: "Shoulders",
+        english: "Shoulders",
         color: 0xf59e0b,
         css: "#f59e0b",
         description:
@@ -786,289 +403,81 @@
           {
             name: "Cơ vai trước",
             english: "Anterior deltoid",
-            keywords: ["anterior deltoid", "deltoid", "deltoideus"],
-            note:
-              "Cơ vai trước tham gia mạnh khi đẩy tạ lên và đẩy ngực. Không cần tập quá nhiều nếu đã Bench Press.",
-            exercises: [
-              {
-                name: "Overhead Press",
-                type: "gym",
-                animation: "ohp",
-                desc: "Đẩy tạ từ vai lên trên đầu, giữ core chặt."
-              },
-              {
-                name: "Pike Push-up",
-                type: "calisthenics",
-                animation: "pushup",
-                desc: "Hông nâng cao, hạ đầu về phía tay, đẩy người lên."
-              },
-              {
-                name: "Front Raise",
-                type: "gym",
-                animation: "ohp",
-                desc: "Nâng tạ trước mặt đến ngang vai."
-              }
-            ]
+            keywords: ["anterior deltoid", "deltoid", "deltoideus"]
           },
           {
             name: "Cơ vai giữa",
             english: "Lateral deltoid",
-            keywords: ["lateral deltoid", "deltoid", "deltoideus"],
-            note:
-              "Cơ vai giữa tạo độ rộng vai. Ưu tiên Lateral Raise với tạ nhẹ, kiểm soát tốt.",
-            exercises: [
-              {
-                name: "Lateral Raise",
-                type: "gym",
-                animation: "ohp",
-                desc: "Nâng tay sang hai bên đến ngang vai, khuỷu hơi cong."
-              },
-              {
-                name: "Cable Lateral Raise",
-                type: "gym",
-                animation: "ohp",
-                desc: "Kéo tay sang bên, giữ vai không nhún."
-              },
-              {
-                name: "Wall Walk",
-                type: "calisthenics",
-                animation: "pushup",
-                desc: "Đi tay trên tường, tăng sức bền và kiểm soát vai."
-              }
-            ]
+            keywords: ["lateral deltoid", "deltoid", "deltoideus"]
           },
           {
             name: "Cơ vai sau",
             english: "Posterior deltoid",
-            keywords: ["posterior deltoid", "deltoid", "deltoideus"],
-            note:
-              "Cơ vai sau thường bị bỏ quên nhưng rất quan trọng cho tư thế và sức khỏe vai.",
-            exercises: [
-              {
-                name: "Face Pull",
-                type: "gym",
-                animation: "row",
-                desc: "Kéo dây về mặt, khuỷu tay mở rộng, siết vai sau."
-              },
-              {
-                name: "Rear Delt Fly",
-                type: "gym",
-                animation: "row",
-                desc: "Gập người, mở tay sang hai bên, siết vai sau."
-              },
-              {
-                name: "Australian Pull-up",
-                type: "calisthenics",
-                animation: "row",
-                desc: "Kéo ngực lên xà thấp, giữ thân thẳng."
-              }
-            ]
+            keywords: ["posterior deltoid", "deltoid", "deltoideus"]
           }
         ]
       },
 
       chest: {
         name: "Cơ ngực",
-        englishName: "Chest",
+        english: "Chest",
         color: 0xef4444,
         css: "#ef4444",
         description:
-          "Cơ ngực gồm phần trên, giữa và dưới. Nên kết hợp đẩy ngang, đẩy dốc lên và đẩy dốc xuống.",
+          "Cơ ngực gồm phần trên, giữa và dưới. Cơ liên sườn hỗ trợ hô hấp và ổn định lồng ngực.",
         subgroups: [
           {
             name: "Cơ ngực giữa",
             english: "Mid chest",
-            keywords: ["pectoralis major", "pectoralis"],
-            note:
-              "Phần giữa cơ ngực là vùng chính khi Bench Press và Push-up.",
-            exercises: [
-              {
-                name: "Push-up",
-                type: "calisthenics",
-                animation: "pushup",
-                desc: "Hạ ngực gần sàn, giữ thân thẳng, đẩy người lên."
-              },
-              {
-                name: "Barbell Bench Press",
-                type: "gym",
-                animation: "bench",
-                desc: "Hạ tạ xuống ngực, đẩy tạ lên, vai ổn định."
-              },
-              {
-                name: "Chest Fly",
-                type: "gym",
-                animation: "bench",
-                desc: "Mở tay rồi ép tạ/dây về phía trước, cảm giác căng ngực."
-              }
-            ]
+            keywords: ["pectoralis major", "pectoralis"]
           },
           {
             name: "Cơ ngực trên",
             english: "Upper chest",
-            keywords: ["pectoralis major", "pectoralis", "clavicular"],
-            note:
-              "Cơ ngực trên cần Incline Press hoặc Push-up chân elevated.",
-            exercises: [
-              {
-                name: "Incline Push-up",
-                type: "calisthenics",
-                animation: "pushup",
-                desc: "Đặt tay cao hơn chân, tập trung phần ngực trên."
-              },
-              {
-                name: "Incline Dumbbell Press",
-                type: "gym",
-                animation: "bench",
-                desc: "Ghế dốc 30–45 độ, đẩy tạ lên trên."
-              },
-              {
-                name: "Incline Cable Fly",
-                type: "gym",
-                animation: "bench",
-                desc: "Kéo dây từ dưới lên, ép về phía trước."
-              }
-            ]
+            keywords: ["pectoralis major", "pectoralis", "clavicular"]
           },
           {
             name: "Cơ ngực dưới",
             english: "Lower chest",
-            keywords: ["pectoralis major", "pectoralis", "sternal"],
-            note:
-              "Cơ ngực dưới phát triển tốt với Decline Press, Dip và Push-up chân elevated.",
-            exercises: [
-              {
-                name: "Dips",
-                type: "calisthenics",
-                animation: "pushup",
-                desc: "Hạ người xuống rồi đẩy lên, nghiêng người nhẹ về trước."
-              },
-              {
-                name: "Decline Bench Press",
-                type: "gym",
-                animation: "bench",
-                desc: "Ghế dốc xuống, đẩy tạ từ ngực dưới lên."
-              },
-              {
-                name: "Decline Push-up",
-                type: "calisthenics",
-                animation: "pushup",
-                desc: "Chân đặt cao hơn tay, tăng tải cho ngực dưới."
-              }
-            ]
+            keywords: ["pectoralis major", "pectoralis", "sternal"]
           },
           {
             name: "Cơ liên sườn",
             english: "Intercostal muscles",
-            keywords: ["intercostal"],
-            note:
-              "Cơ liên sườn hỗ trợ hô hấp và ổn định lồng ngực, ít phải cô lập trực tiếp trong tập gym.",
-            exercises: [
-              {
-                name: "Deep Breathing",
-                type: "calisthenics",
-                animation: "plank",
-                desc: "Hít sâu bằng bụng, thở ra chậm để kiểm soát lồng ngực."
-              }
-            ]
+            keywords: ["intercostal"]
           }
         ]
       },
 
       arms: {
         name: "Cơ tay",
-        englishName: "Arms",
+        english: "Arms",
         color: 0xa78bfa,
         css: "#a78bfa",
         description:
-          "Cơ tay gồm tay trước, tay sau và cẳng tay. Nên tập cân bằng để tay phát triển đầy đủ.",
+          "Cơ tay gồm tay trước, tay sau và cẳng tay. Cần tập cân bằng để tay phát triển đầy đủ.",
         subgroups: [
           {
             name: "Cơ tay trước",
             english: "Biceps & Brachialis",
-            keywords: ["biceps", "brachialis"],
-            note:
-              "Cơ tay trước gồm biceps và brachialis. Hammer Curl giúp phát triển brachialis, làm tay dày hơn.",
-            exercises: [
-              {
-                name: "Chin-up",
-                type: "calisthenics",
-                animation: "pullup",
-                desc: "Kéo người lên với lòng bàn tay hướng về mình."
-              },
-              {
-                name: "Barbell Curl",
-                type: "gym",
-                animation: "curl",
-                desc: "Gập khuỷu tay, nâng tạ lên, không vung người."
-              },
-              {
-                name: "Hammer Curl",
-                type: "gym",
-                animation: "curl",
-                desc: "Nắm tạ dọc, gập tay để tập brachialis và cẳng tay."
-              }
-            ]
+            keywords: ["biceps", "brachialis"]
           },
           {
             name: "Cơ tay sau",
             english: "Triceps",
-            keywords: ["triceps"],
-            note:
-              "Cơ tay sau chiếm phần lớn thể tích cánh tay. Ưu tiên các bài đẩy và duỗi khuỷu.",
-            exercises: [
-              {
-                name: "Dips",
-                type: "calisthenics",
-                animation: "pushup",
-                desc: "Hạ người xuống rồi đẩy lên, khuỷu sát thân."
-              },
-              {
-                name: "Triceps Pushdown",
-                type: "gym",
-                animation: "triceps",
-                desc: "Đẩy dây xuống, giữ khuỷu cố định."
-              },
-              {
-                name: "Skull Crusher",
-                type: "gym",
-                animation: "triceps",
-                desc: "Hạ tạ về trán rồi duỗi khuỷu tay."
-              }
-            ]
+            keywords: ["triceps"]
           },
           {
             name: "Cơ cẳng tay",
             english: "Forearms",
-            keywords: ["flexor", "extensor", "brachioradialis", "pronator", "supinator"],
-            note:
-              "Cơ cẳng tay quyết định grip. Rất quan trọng khi Deadlift, Row, Pull-up và Carry.",
-            exercises: [
-              {
-                name: "Dead Hang",
-                type: "calisthenics",
-                animation: "pullup",
-                desc: "Treo trên xà để tăng sức bám và sức bền cẳng tay."
-              },
-              {
-                name: "Wrist Curl",
-                type: "gym",
-                animation: "curl",
-                desc: "Gập cổ tay với tạ nhẹ, tập cơ trước cẳng tay."
-              },
-              {
-                name: "Farmer Carry",
-                type: "gym",
-                animation: "hinge",
-                desc: "Bê tạ nặng đi đều, giữ vai và core ổn định."
-              }
-            ]
+            keywords: ["flexor", "extensor", "brachioradialis", "pronator", "supinator"]
           }
         ]
       },
 
       core: {
         name: "Cơ bụng & Core",
-        englishName: "Abdominals & Core",
+        english: "Abdominals & Core",
         color: 0x06b6d4,
         css: "#06b6d4",
         description:
@@ -1077,90 +486,24 @@
           {
             name: "Cơ bụng trước",
             english: "Rectus abdominis",
-            keywords: ["rectus abdominis"],
-            note:
-              "Cơ bụng trước tạo múi bụng. Muốn hiện rõ cần giảm mỡ thông qua dinh dưỡng và tập tổng thể.",
-            exercises: [
-              {
-                name: "Hanging Knee Raise",
-                type: "calisthenics",
-                animation: "legraise",
-                desc: "Treo xà, nâng đầu gối về ngực, không đung đưa."
-              },
-              {
-                name: "Cable Crunch",
-                type: "gym",
-                animation: "crunch",
-                desc: "Quỳ xuống, gập cột sống để ép cơ bụng."
-              },
-              {
-                name: "Crunch",
-                type: "calisthenics",
-                animation: "crunch",
-                desc: "Cuộn người lên, siết cơ bụng, không kéo cổ."
-              }
-            ]
+            keywords: ["rectus abdominis"]
           },
           {
             name: "Cơ bụng chéo",
             english: "Obliques",
-            keywords: ["oblique", "obliquus"],
-            note:
-              "Cơ bụng chéo giúp xoay và chống xoay thân người, quan trọng cho sức mạnh toàn thân.",
-            exercises: [
-              {
-                name: "Side Plank",
-                type: "calisthenics",
-                animation: "plank",
-                desc: "Nghiêng người, giữ hông cao, siết cơ hông và bụng bên."
-              },
-              {
-                name: "Cable Woodchop",
-                type: "gym",
-                animation: "crunch",
-                desc: "Kéo dây chéo qua người, xoay hông và thân."
-              },
-              {
-                name: "Russian Twist",
-                type: "calisthenics",
-                animation: "crunch",
-                desc: "Xoay thân người sang hai bên, giữ bụng siết."
-              }
-            ]
+            keywords: ["oblique", "obliquus"]
           },
           {
             name: "Core sâu",
             english: "Deep core",
-            keywords: ["transversus abdominis", "psoas", "iliacus", "diaphragm"],
-            note:
-              "Core sâu giúp tạo áp lực bụng, bảo vệ cột sống khi Squat và Deadlift nặng.",
-            exercises: [
-              {
-                name: "Plank",
-                type: "calisthenics",
-                animation: "plank",
-                desc: "Giữ thân thẳng, siết bụng và mông, không võng lưng."
-              },
-              {
-                name: "Dead Bug",
-                type: "calisthenics",
-                animation: "legraise",
-                desc: "Nằm ngửa, duỗi tay chân đối diện, giữ lưng ép sàn."
-              },
-              {
-                name: "Ab Wheel Rollout",
-                type: "calisthenics",
-                animation: "plank",
-                desc: "Đẩy bánh lăn ra trước, giữ lưng không võng."
-              }
-            ]
+            keywords: ["transversus abdominis", "psoas", "iliacus", "diaphragm"]
           }
         ]
       },
 
       legs: {
         name: "Cơ chân & Mông",
-        englishName: "Legs & Glutes",
+        english: "Legs & Glutes",
         color: 0xec4899,
         css: "#ec4899",
         description:
@@ -1169,110 +512,22 @@
           {
             name: "Cơ đùi trước",
             english: "Quadriceps",
-            keywords: ["quadriceps", "rectus femoris", "vastus"],
-            note:
-              "Cơ đùi trước là cơ chính khi Squat, Leg Press và Leg Extension.",
-            exercises: [
-              {
-                name: "Bodyweight Squat",
-                type: "calisthenics",
-                animation: "squat",
-                desc: "Hạ hông xuống, ngực thẳng, gối đi cùng hướng chân."
-              },
-              {
-                name: "Barbell Squat",
-                type: "gym",
-                animation: "squat",
-                desc: "Hạ hông xuống đến sâu vừa đủ, giữ lưng trung tính."
-              },
-              {
-                name: "Leg Press",
-                type: "gym",
-                animation: "squat",
-                desc: "Đẩy đệm bằng chân, không khóa gối hoàn toàn."
-              }
-            ]
+            keywords: ["quadriceps", "rectus femoris", "vastus"]
           },
           {
             name: "Cơ đùi sau",
             english: "Hamstrings",
-            keywords: ["biceps femoris", "semitendinosus", "semimembranosus", "hamstring"],
-            note:
-              "Cơ đùi sau quan trọng cho Deadlift, Sprint và phòng tránh chấn thương gân kheo.",
-            exercises: [
-              {
-                name: "Nordic Curl",
-                type: "calisthenics",
-                animation: "hinge",
-                desc: "Hạ người xuống từ từ bằng cơ đùi sau, giữ kiểm soát."
-              },
-              {
-                name: "Romanian Deadlift",
-                type: "gym",
-                animation: "hinge",
-                desc: "Gập hông, hạ tạ dọc chân, cảm giác căng đùi sau."
-              },
-              {
-                name: "Leg Curl",
-                type: "gym",
-                animation: "hinge",
-                desc: "Gập gối, kéo tạ về phía mông."
-              }
-            ]
+            keywords: ["biceps femoris", "semitendinosus", "semimembranosus", "hamstring"]
           },
           {
             name: "Cơ mông",
             english: "Glutes",
-            keywords: ["gluteus", "gluteus maximus", "gluteus medius", "gluteus minimus"],
-            note:
-              "Cơ mông lớn là cơ mạnh nhất cơ thể. Hip Thrust và Romanian Deadlift là hai bài ưu tiên.",
-            exercises: [
-              {
-                name: "Glute Bridge",
-                type: "calisthenics",
-                animation: "hipthrust",
-                desc: "Nằm ngửa, nâng hông lên, siết mông ở đỉnh."
-              },
-              {
-                name: "Hip Thrust",
-                type: "gym",
-                animation: "hipthrust",
-                desc: "Đẩy hông lên cao, siết mông mạnh ở đỉnh chuyển động."
-              },
-              {
-                name: "Bulgarian Split Squat",
-                type: "gym",
-                animation: "lunge",
-                desc: "Một chân sau đặt lên ghế, hạ người xuống và đứng lên."
-              }
-            ]
+            keywords: ["gluteus", "gluteus maximus", "gluteus medius", "gluteus minimus"]
           },
           {
             name: "Cơ bắp chân",
             english: "Calves",
-            keywords: ["gastrocnemius", "soleus"],
-            note:
-              "Cơ bắp chân gồm gastrocnemius và soleus. Nên tập cả gối thẳng và gối gập.",
-            exercises: [
-              {
-                name: "Calf Raise",
-                type: "calisthenics",
-                animation: "calf",
-                desc: "Nâng gót chân cao nhất có thể, hạ từ từ."
-              },
-              {
-                name: "Standing Calf Raise",
-                type: "gym",
-                animation: "calf",
-                desc: "Đứng nâng gót, tập chủ yếu gastrocnemius."
-              },
-              {
-                name: "Seated Calf Raise",
-                type: "gym",
-                animation: "calf",
-                desc: "Ngồi nâng gót, tập chủ yếu soleus."
-              }
-            ]
+            keywords: ["gastrocnemius", "soleus"]
           }
         ]
       }
@@ -1296,6 +551,8 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.enablePan = false;
+    controls.enableRotate = true;
+    controls.enableZoom = true;
     controls.minDistance = 0.4;
     controls.maxDistance = 12;
     controls.touches = {
@@ -1457,6 +714,25 @@
       viewer.appendChild(label);
     }
 
+    function findGroupForKeyword(name) {
+      const groupKeys = [
+        "back", "shoulders", "chest",
+        "arms", "core", "legs"
+      ];
+
+      for (const key of groupKeys) {
+        const group = groups[key];
+
+        const matched = group.subgroups.some(subgroup => {
+          return subgroup.keywords.some(keyword => name.includes(keyword));
+        });
+
+        if (matched) return key;
+      }
+
+      return null;
+    }
+
     function selectGroup(groupId) {
       groupButtons.forEach(button => {
         button.classList.toggle("active", button.dataset.group === groupId);
@@ -1490,20 +766,18 @@
         });
 
         note.classList.add("show");
-        note.innerHTML =
-          `<h2>Tất cả cơ</h2>` +
-          `<span class="latin">All muscle groups</span>` +
-          `<p>${group.description}</p>` +
-          `<div class="chips">` +
+        noteTitle.textContent = group.name;
+        noteLatin.textContent = group.english;
+        noteText.textContent = group.description;
+
+        noteChips.innerHTML =
           `<span class="chip" style="background:#22c55e;color:#0b0b0f">Cơ lưng</span>` +
           `<span class="chip" style="background:#f59e0b;color:#0b0b0f">Cơ vai</span>` +
           `<span class="chip" style="background:#ef4444;color:#0b0b0f">Cơ ngực</span>` +
           `<span class="chip" style="background:#a78bfa;color:#0b0b0f">Cơ tay</span>` +
           `<span class="chip" style="background:#06b6d4;color:#0b0b0f">Cơ bụng & Core</span>` +
-          `<span class="chip" style="background:#ec4899;color:#0b0b0f">Cơ chân & Mông</span>` +
-          `</div>`;
+          `<span class="chip" style="background:#ec4899;color:#0b0b0f">Cơ chân & Mông</span>`;
 
-        animationPanel.classList.remove("show");
         return;
       }
 
@@ -1519,30 +793,26 @@
       focusGroupMeshes(matchedMeshes);
 
       note.classList.add("show");
-      note.innerHTML =
-        `<h2 style="color:${group.css}">${group.name}</h2>` +
-        `<span class="latin">${group.englishName || ""}</span>` +
-        `<p>${group.description}</p>` +
-        `<div class="chips">` +
-        group.subgroups
-          .map(
-            (subgroup, index) =>
-              `<button class="chip" data-subgroup="${index}"
-                style="border-color:${group.css};color:${group.css}">
-                ${subgroup.name}
-              </button>`
-          )
-          .join("") +
-        `</div>`;
+      noteTitle.textContent = group.name;
+      noteLatin.textContent = group.english;
+      noteText.textContent = group.description;
 
-      note.querySelectorAll(".chip").forEach(chip => {
+      noteChips.innerHTML = group.subgroups
+        .map(
+          (subgroup, index) =>
+            `<button class="chip" data-subgroup="${index}"
+              style="border-color:${group.css};color:${group.css}">
+              ${subgroup.name}
+            </button>`
+        )
+        .join("");
+
+      noteChips.querySelectorAll(".chip").forEach(chip => {
         chip.addEventListener("click", () => {
           const index = Number(chip.dataset.subgroup);
           selectSubgroup(groupId, index);
         });
       });
-
-      animationPanel.classList.remove("show");
     }
 
     function selectSubgroup(groupId, subgroupIndex) {
@@ -1561,254 +831,17 @@
       focusGroupMeshes(matchedMeshes);
 
       note.classList.add("show");
-      note.innerHTML =
-        `<h2 style="color:${group.css}">${subgroup.name}</h2>` +
-        `<span class="latin">(${subgroup.english})</span>` +
-        `<p>${subgroup.note}</p>` +
-        `<div class="exercise-section">` +
-        `<div class="exercise-title">Bài tập ưu tiên</div>` +
-        subgroup.exercises
-          .map(
-            (exercise, index) =>
-              `<div class="exercise" data-exercise="${index}">
-                <div class="exercise-icon">🏋️</div>
-                <div>
-                  <strong>${exercise.name}</strong>
-                  <small>${exercise.desc}</small>
-                  <span class="tag ${
-                    exercise.type === "calisthenics" ? "calisthenics" : "gym"
-                  }">
-                    ${exercise.type === "calisthenics" ? "Calisthenics" : "Gym"}
-                  </span>
-                </div>
-              </div>`
-          )
-          .join("") +
-        `</div>`;
+      noteTitle.textContent = subgroup.name;
+      noteLatin.textContent = `(${subgroup.english})`;
+      noteText.textContent =
+        `Đây là nhóm con của ${group.name}. Các cơ thuộc nhóm này được tô màu ${group.css} trên mô hình.`;
 
-      note.querySelectorAll(".exercise").forEach(item => {
-        item.addEventListener("click", () => {
-          const exerciseIndex = Number(item.dataset.exercise);
-          const exercise = subgroup.exercises[exerciseIndex];
-
-          document.querySelectorAll(".exercise").forEach(other => {
-            other.classList.remove("selected");
-          });
-
-          item.classList.add("selected");
-          showAnimation(exercise);
-        });
-      });
-
-      animationPanel.classList.remove("show");
+      noteChips.innerHTML = "";
     }
 
-    function showAnimation(exercise) {
-      animationPanel.classList.add("show");
-      animationTitle.textContent = exercise.name;
-      animationDesc.textContent = exercise.desc;
-
-      const type = exercise.animation;
-
-      let svg = "";
-
-      if (type === "pushup") {
-        svg = `
-          <svg class="stick anim-pushup" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "bench") {
-        svg = `
-          <svg class="stick anim-bench" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="60" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="60" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "ohp") {
-        svg = `
-          <svg class="stick anim-ohp" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="30" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="30" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "pullup") {
-        svg = `
-          <svg class="stick anim-pullup" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="32" y2="38" />
-            <line class="body arm-r" x1="60" y1="48" x2="88" y2="38" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "row") {
-        svg = `
-          <svg class="stick anim-row" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="60" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="60" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "curl") {
-        svg = `
-          <svg class="stick anim-curl" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="70" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="70" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "triceps") {
-        svg = `
-          <svg class="stick anim-triceps" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "squat") {
-        svg = `
-          <svg class="stick anim-squat" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="76" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="58" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="58" />
-            <line class="body leg-l" x1="60" y1="76" x2="42" y2="112" />
-            <line class="body leg-r" x1="60" y1="76" x2="78" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "lunge") {
-        svg = `
-          <svg class="stick anim-lunge" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="76" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="58" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="58" />
-            <line class="body leg-l" x1="60" y1="76" x2="42" y2="112" />
-            <line class="body leg-r" x1="60" y1="76" x2="78" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "calf") {
-        svg = `
-          <svg class="stick anim-calf" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "hinge") {
-        svg = `
-          <svg class="stick anim-hinge" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="76" />
-            <line class="body arm-l" x1="60" y1="48" x2="36" y2="66" />
-            <line class="body arm-r" x1="60" y1="48" x2="84" y2="66" />
-            <line class="body leg-l" x1="60" y1="76" x2="42" y2="112" />
-            <line class="body leg-r" x1="60" y1="76" x2="78" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "hipthrust") {
-        svg = `
-          <svg class="stick anim-hipthrust" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="76" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
-            <line class="body leg-l" x1="60" y1="76" x2="42" y2="112" />
-            <line class="body leg-r" x1="60" y1="76" x2="78" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "plank") {
-        svg = `
-          <svg class="stick anim-plank" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "crunch") {
-        svg = `
-          <svg class="stick anim-crunch" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="60" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="60" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      if (type === "legraise") {
-        svg = `
-          <svg class="stick anim-legraise" viewBox="0 0 120 130">
-            <circle class="head" cx="60" cy="26" r="11" />
-            <line class="body torso" x1="60" y1="37" x2="60" y2="78" />
-            <line class="body arm-l" x1="60" y1="48" x2="34" y2="66" />
-            <line class="body arm-r" x1="60" y1="48" x2="86" y2="66" />
-            <line class="body leg-l" x1="60" y1="78" x2="44" y2="112" />
-            <line class="body leg-r" x1="60" y1="78" x2="76" y2="112" />
-          </svg>
-        `;
-      }
-
-      animationBox.innerHTML = svg;
-    }
+    closeNote.addEventListener("click", () => {
+      note.classList.remove("show");
+    });
 
     groupButtons.forEach(button => {
       button.addEventListener("click", () => {
@@ -1832,20 +865,20 @@
       if (hits.length > 0) {
         const mesh = hits[0].object;
 
-        const groupKey = Object.keys(groups).find(key => {
-          if (key === "all") return false;
-
-          return groups[key].subgroups.some(subgroup => {
-            return subgroup.keywords.some(keyword =>
-              mesh.userData.lowerName.includes(keyword)
-            );
-          });
-        });
-
+        const groupKey = findGroupForKeyword(mesh.userData.lowerName);
         const group = groups[groupKey] || groups.all;
 
+        clearColors();
         colorMesh(mesh, group.color);
         createLabel(mesh, group.css, mesh.userData.originalName);
+
+        note.classList.add("show");
+        noteTitle.textContent = mesh.userData.originalName;
+        noteLatin.textContent = `(${group.name} — ${group.english})`;
+        noteText.textContent =
+          `Bạn đang chọn cơ: ${mesh.userData.originalName}. ` +
+          `Cơ này thuộc nhóm ${group.name}.`;
+        noteChips.innerHTML = "";
       }
     });
 
@@ -1864,4 +897,4 @@
     });
   </script>
 </body>
-  </html>
+</html>

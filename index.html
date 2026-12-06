@@ -151,7 +151,7 @@
       border: 1px solid rgba(255,255,255,.12);
       font-size: 13px;
       line-height: 1.6;
-      min-height: 110px;
+      min-height: 120px;
     }
 
     .tag {
@@ -330,77 +330,138 @@
     let anatomy = null;
     let meshes = [];
 
-    const vietnameseNames = {
-      "skull": "Hộp sọ",
-      "cranium": "Hộp sọ",
-      "mandible": "Xương hàm dưới",
-      "maxilla": "Xương hàm trên",
-      "vertebra": "Đốt sống",
-      "vertebrae": "Các đốt sống",
-      "spine": "Cột sống",
-      "rib": "Xương sườn",
-      "ribs": "Các xương sườn",
-      "sternum": "Xương ức",
-      "clavicle": "Xương đòn",
-      "scapula": "Xương bả vai",
-      "humerus": "Xương cánh tay",
-      "radius": "Xương quay",
-      "ulna": "Xương trụ",
-      "pelvis": "Khung chậu",
-      "femur": "Xương đùi",
-      "patella": "Xương bánh chè",
-      "tibia": "Xương ống chân",
-      "fibula": "Xương mác",
-      "foot": "Bàn chân",
-      "hand": "Bàn tay",
+    const dictionary = {
+      // Hướng và vị trí
+      "left": "trái",
+      "right": "phải",
+      "anterior": "trước",
+      "posterior": "sau",
+      "superior": "trên",
+      "inferior": "dưới",
+      "medial": "trong",
+      "lateral": "ngoài",
+      "superficial": "nông",
+      "deep": "sâu",
 
-      "pectoralis major": "Cơ ngực lớn",
-      "pectoralis minor": "Cơ ngực nhỏ",
-      "rectus abdominis": "Cơ bụng thẳng",
-      "external oblique": "Cơ bụng chéo ngoài",
-      "internal oblique": "Cơ bụng chéo trong",
-      "transversus abdominis": "Cơ bụng ngang",
-      "latissimus dorsi": "Cơ lưng rộng",
-      "trapezius": "Cơ thang",
-      "deltoid": "Cơ delta",
-      "biceps brachii": "Cơ nhị đầu cánh tay",
-      "triceps brachii": "Cơ tam đầu cánh tay",
-      "brachialis": "Cơ cánh tay",
-      "gluteus maximus": "Cơ mông lớn",
-      "gluteus medius": "Cơ mông giữa",
-      "quadriceps femoris": "Cơ tứ đầu đùi",
-      "hamstrings": "Cơ gân kheo",
-      "gastrocnemius": "Cơ bụng chân",
-      "soleus": "Cơ dép",
-      "tibialis anterior": "Cơ chày trước",
-      "sartorius": "Cơ may",
-      "adductor magnus": "Cơ khép lớn",
-      "erector spinae": "Cơ dựng sống",
-      "psoas major": "Cơ thắt lưng chậu lớn",
-      "iliacus": "Cơ chậu",
-      "diaphragm": "Cơ hoành"
+      // Tính chất cơ
+      "major": "lớn",
+      "minor": "nhỏ",
+      "maximus": "lớn nhất",
+      "minimus": "nhỏ nhất",
+      "longus": "dài",
+      "brevis": "ngắn",
+      "intermedius": "giữa",
+      "profundus": "sâu",
+      "superficialis": "nông",
+      "obliquus": "chéo",
+      "transversus": "ngang",
+      "rectus": "thẳng",
+
+      // Chức năng cơ
+      "flexor": "cơ gấp",
+      "extensor": "cơ duỗi",
+      "abductor": "cơ dạng",
+      "adductor": "cơ khép",
+      "rotator": "cơ xoay",
+      "levator": "cơ nâng",
+      "depressor": "cơ hạ",
+
+      // Vùng cơ thể
+      "capitis": "đầu",
+      "cervicis": "cổ",
+      "thoracis": "ngực",
+      "lumborum": "thắt lưng",
+      "abdominis": "bụng",
+      "dorsi": "lưng",
+      "femoris": "đùi",
+      "cruris": "cẳng chân",
+      "brachii": "cánh tay",
+      "antebrachii": "cẳng tay",
+      "carpi": "cổ tay",
+      "digitorum": "ngón",
+      "pollicis": "ngón cái",
+      "hallucis": "ngón chân cái",
+
+      // Cơ phổ biến
+      "pectoralis major": "cơ ngực lớn",
+      "pectoralis minor": "cơ ngực nhỏ",
+      "rectus abdominis": "cơ bụng thẳng",
+      "external oblique": "cơ bụng chéo ngoài",
+      "internal oblique": "cơ bụng chéo trong",
+      "transversus abdominis": "cơ bụng ngang",
+      "latissimus dorsi": "cơ lưng rộng",
+      "trapezius": "cơ thang",
+      "deltoid": "cơ delta",
+      "biceps brachii": "cơ nhị đầu cánh tay",
+      "triceps brachii": "cơ tam đầu cánh tay",
+      "brachialis": "cơ cánh tay",
+      "gluteus maximus": "cơ mông lớn",
+      "gluteus medius": "cơ mông giữa",
+      "quadriceps femoris": "cơ tứ đầu đùi",
+      "hamstrings": "cơ gân kheo",
+      "gastrocnemius": "cơ bụng chân",
+      "soleus": "cơ dép",
+      "tibialis anterior": "cơ chày trước",
+      "sartorius": "cơ may",
+      "adductor magnus": "cơ khép lớn",
+      "erector spinae": "cơ dựng sống",
+      "psoas major": "cơ thắt lưng chậu lớn",
+      "iliacus": "cơ chậu",
+      "diaphragm": "cơ hoành",
+
+      // Xương phổ biến
+      "skull": "hộp sọ",
+      "cranium": "hộp sọ",
+      "mandible": "xương hàm dưới",
+      "maxilla": "xương hàm trên",
+      "vertebra": "đốt sống",
+      "vertebrae": "các đốt sống",
+      "spine": "cột sống",
+      "rib": "xương sườn",
+      "ribs": "các xương sườn",
+      "sternum": "xương ức",
+      "clavicle": "xương đòn",
+      "scapula": "xương bả vai",
+      "humerus": "xương cánh tay",
+      "radius": "xương quay",
+      "ulna": "xương trụ",
+      "pelvis": "khung chậu",
+      "femur": "xương đùi",
+      "patella": "xương bánh chè",
+      "tibia": "xương ống chân",
+      "fibula": "xương mác",
+      "foot": "bàn chân",
+      "hand": "bàn tay"
     };
 
     function translateName(rawName) {
-      const name = String(rawName || "").trim();
+      let name = String(rawName || "").trim();
 
-      const clean = name
-        .toLowerCase()
-        .replace(/[_-.]/g, " ")
-        .replace(/s+/g, " ")
-        .trim();
+      const lower = name.toLowerCase();
 
-      if (vietnameseNames[clean]) {
-        return vietnameseNames[clean];
-      }
+      // Ưu tiên dịch đúng cụm tên đầy đủ
+      const exactKeys = Object.keys(dictionary)
+        .sort((a, b) => b.length - a.length);
 
-      for (const key in vietnameseNames) {
-        if (clean.includes(key)) {
-          return vietnameseNames[key];
+      for (const key of exactKeys) {
+        if (lower === key) {
+          return capitalize(dictionary[key]);
         }
       }
 
-      return name;
+      // Dịch các cụm/từ có trong tên
+      let translated = name;
+
+      exactKeys.forEach(key => {
+        const pattern = new RegExp("\\b" + key + "\\b", "gi");
+        translated = translated.replace(pattern, dictionary[key]);
+      });
+
+      return capitalize(translated);
+    }
+
+    function capitalize(text) {
+      return text.charAt(0).toUpperCase() + text.slice(1);
     }
 
     function getVietnameseLayer(layer) {
